@@ -16,8 +16,13 @@ matches an error, its compiler message is shown with a note that no rule exists 
 Roslyn to get diagnostics and does not emit a program, and the backend has no endpoint that runs
 code. Do not add code execution without a real sandbox.
 
-For a short overview of the objective, problem, structure, flow, layers and database, see
-`PROJECT_OVERVIEW.md`.
+## Documentation
+
+- English overview: [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md)
+- Khmer overview: [`PROJECT_OVERVIEW_KH.md`](PROJECT_OVERVIEW_KH.md)
+
+For a short overview of the objective, problem, structure, flow, layers and database, see these
+documents.
 
 The knowledge base covers all 7 lessons: 19 topics and 46 mistakes (`CS_001`–`CS_046`) with 130
 rules, 20 facts and 46 symptom examples. All entries and rules are still marked `draft`; see
