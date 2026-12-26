@@ -1,0 +1,45 @@
+{
+  "id": "CS_030",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "foreach",
+  "name": "Changing a foreach variable",
+  "name_km": "ប្ដូរតម្លៃអថេរ foreach",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "foreach (var n in ...) { n = 5; }",
+  "broken_code": "foreach (var n in new[] { 1, 2 }) {\n    n = 5;\n}\n",
+  "corrected_code": "foreach (var n in new[] { 1, 2 }) {\n    Console.WriteLine(n);\n}\n",
+  "compiler_output": "Cannot assign to 'n' because it is a 'foreach iteration variable'",
+  "rules": [
+    {
+      "rule_id": "CS_030.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "ASSIGN_TO_FOREACH_VARIABLE"
+      },
+      "adds": {
+        "diagnosis": "CS_030"
+      }
+    },
+    {
+      "rule_id": "CS_030.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_030"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "USE_COPY_VARIABLE"
+      }
+    }
+  ],
+  "cause_km": "អថេររង្វិលជុំ n ក្នុង foreach អានបានតែប៉ុណ្ណោះ ការប្ដូរវាមិនប្ដូរអារេទេ។",
+  "cause_en": "The loop variable n in foreach is read-only; changing it does not change the array.",
+  "fix_km": "ចម្លងវាទៅអថេរផ្សេងដើម្បីប្រើ៖ int value = n; ឬប្រើ for ដើម្បីប្ដូរធាតុ។",
+  "fix_en": "Copy it to another variable to work with it: int value = n; or use a for loop to change items.",
+  "source": {
+    "title": "cs1656",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1656"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "CS_037",
+  "category": "method",
+  "lesson": "arrays-strings",
+  "topic": "strings",
+  "name": "Length called like a method",
+  "name_km": "ហៅ Length ដូច method",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "text.Length();",
+  "broken_code": "string text = \"Hello\";\nConsole.WriteLine(text.Length());\n",
+  "corrected_code": "string text = \"Hello\";\nConsole.WriteLine(text.Length);\n",
+  "compiler_output": "Non-invocable member 'string.Length' cannot be used like a method.",
+  "rules": [
+    {
+      "rule_id": "CS_037.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "NON_INVOCABLE_MEMBER"
+      },
+      "adds": {
+        "diagnosis": "CS_037"
+      }
+    },
+    {
+      "rule_id": "CS_037.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_037"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "REMOVE_PARENTHESES"
+      }
+    }
+  ],
+  "cause_km": "Length ជា property មិនមែន method ទេ ដូច្នេះសរសេរដោយគ្មានវង់ក្រចក។",
+  "cause_en": "Length is a property, not a method, so it is written without parentheses.",
+  "fix_km": "ដកវង់ក្រចកចេញ៖ text.Length។",
+  "fix_en": "Remove the parentheses: text.Length.",
+  "source": {
+    "title": "cs1955",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1955"
+  }
+}

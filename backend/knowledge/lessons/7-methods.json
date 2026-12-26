@@ -1,0 +1,52 @@
+{
+  "id": "methods",
+  "number": 7,
+  "name": "Methods",
+  "name_km": "Method",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "defining",
+      "title_en": "Defining methods",
+      "title_km": "ការបង្កើត method",
+      "text_en": "A method is a named block of code. It has a return type, and every path must return a value when that type is not void.",
+      "text_km": "Method ជាប្លុកកូដដែលមានឈ្មោះ។ វាមានប្រភេទ return ហើយគ្រប់ផ្លូវត្រូវ return តម្លៃនៅពេលប្រភេទមិនមែន void។",
+      "parts": [
+        {
+          "code": "int Add(int a, int b)",
+          "means_en": "A method returning a whole number",
+          "means_km": "Method ដែល return លេខគត់"
+        },
+        {
+          "code": "return a + b;",
+          "means_en": "Sends the result back",
+          "means_km": "បញ្ជូនលទ្ធផលត្រឡប់"
+        }
+      ],
+      "code": "int Add(int a, int b) {\n    return a + b;\n}\nConsole.WriteLine(Add(2, 3));\n",
+      "output": "5\n"
+    },
+    {
+      "id": "parameters",
+      "title_en": "Parameters and arguments",
+      "title_km": "Parameter និង argument",
+      "text_en": "Parameters are the inputs a method needs. Arguments are the values you pass when you call it. Parameters with default values must come after required ones.",
+      "text_km": "Parameter ជាចំណុចចូលដែល method ត្រូវការ។ Argument ជាតម្លៃដែលអ្នកបញ្ជូនពេលហៅ method។ Parameter ដែលមានតម្លៃលំនាំដើមត្រូវនៅក្រោយចំណុចចូលចាំបាច់។",
+      "parts": [
+        {
+          "code": "string name = \"student\"",
+          "means_en": "An optional parameter",
+          "means_km": "Parameter ស្រេចចិត្ត"
+        },
+        {
+          "code": "Greet(\"Dara\")",
+          "means_en": "An argument for name",
+          "means_km": "Argument សម្រាប់ name"
+        }
+      ],
+      "code": "void Greet(string name = \"student\") {\n    Console.WriteLine(\"Hello \" + name);\n}\nGreet();\nGreet(\"Dara\");\n",
+      "output": "Hello student\nHello Dara\n"
+    }
+  ]
+}

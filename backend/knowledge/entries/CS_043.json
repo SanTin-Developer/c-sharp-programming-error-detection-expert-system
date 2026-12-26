@@ -1,0 +1,47 @@
+{
+  "id": "CS_043",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "parameters",
+  "name": "Wrong argument type",
+  "name_km": "ប្រភេទ argument ខុស",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Show(\"20\");",
+  "broken_code": "void Show(int age) {\n    Console.WriteLine(age);\n}\nShow(\"20\");\n",
+  "corrected_code": "void Show(int age) {\n    Console.WriteLine(age);\n}\nShow(20);\n",
+  "compiler_output": "Argument 1: cannot convert from 'string' to 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_043.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "ARGUMENT_NOT_CONVERTIBLE",
+        "found_type": "string",
+        "required_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_043"
+      }
+    },
+    {
+      "rule_id": "CS_043.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_043"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "PASS_RIGHT_TYPE"
+      }
+    }
+  ],
+  "cause_km": "Show ត្រូវការ int ប៉ុន្តែ \"20\" ជា string ({found_type})។",
+  "cause_en": "Show needs an int, but \"20\" is a string ({found_type}).",
+  "fix_km": "បញ្ជូនលេខដោយគ្មានសញ្ញាសម្រង់៖ Show(20); ឬបម្លែងអត្ថបទជាមុន។",
+  "fix_en": "Pass a number without quotes: Show(20);, or parse the text first.",
+  "source": {
+    "title": "cs1503",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1503"
+  }
+}

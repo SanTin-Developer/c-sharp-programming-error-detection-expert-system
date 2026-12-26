@@ -1,0 +1,47 @@
+{
+  "id": "CS_023",
+  "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "if-else",
+  "name": "Text used as a condition",
+  "name_km": "ប្រើអត្ថបទជាលក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (\"yes\") { }",
+  "broken_code": "if (\"yes\") {\n    Console.WriteLine(\"Yes\");\n}\n",
+  "corrected_code": "if (true) {\n    Console.WriteLine(\"Yes\");\n}\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'bool'",
+  "rules": [
+    {
+      "rule_id": "CS_023.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "NON_BOOLEAN_CONDITION",
+        "found_type": "string",
+        "required_type": "bool"
+      },
+      "adds": {
+        "diagnosis": "CS_023"
+      }
+    },
+    {
+      "rule_id": "CS_023.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_023"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "USE_TRUE_FALSE"
+      }
+    }
+  ],
+  "cause_km": "លក្ខខណ្ឌ if ត្រូវជាពិត ឬមិនពិត ({required_type}) ប៉ុន្តែតម្លៃនេះជាអត្ថបទ ({found_type})។",
+  "cause_en": "An if condition must be true or false ({required_type}), but the value is text ({found_type}).",
+  "fix_km": "ប្រើ true ឬ false ឬប្រៀបធៀបអត្ថបទ៖ if (answer == \"yes\")។",
+  "fix_en": "Use true or false, or compare the text: if (answer == \"yes\").",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

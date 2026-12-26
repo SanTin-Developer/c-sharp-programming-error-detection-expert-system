@@ -1,0 +1,47 @@
+{
+  "id": "CS_014",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "declaring",
+  "name": "Number stored in a bool variable",
+  "name_km": "លេខដាក់ក្នុងអថេរ bool",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "bool passed = 1;",
+  "broken_code": "bool passed = 1;\nConsole.WriteLine(passed);\n",
+  "corrected_code": "bool passed = true;\nConsole.WriteLine(passed);\n",
+  "compiler_output": "Cannot implicitly convert type 'int' to 'bool'",
+  "rules": [
+    {
+      "rule_id": "CS_014.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "int",
+        "required_type": "bool"
+      },
+      "adds": {
+        "diagnosis": "CS_014"
+      }
+    },
+    {
+      "rule_id": "CS_014.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_014"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_TRUE_FALSE"
+      }
+    }
+  ],
+  "cause_km": "អថេរ bool ({required_type}) ផ្ទុកតែ true ឬ false មិនមែនលេខ ({found_type}) ទេ។",
+  "cause_en": "A bool variable ({required_type}) holds only true or false, not a number ({found_type}).",
+  "fix_km": "ប្រើ true ឬ false ឬប្រៀបធៀបលេខ ដូចជា age == 1។",
+  "fix_en": "Use true or false, or compare the number, such as age == 1.",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

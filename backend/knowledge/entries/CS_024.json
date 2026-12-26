@@ -1,0 +1,45 @@
+{
+  "id": "CS_024",
+  "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "switch",
+  "name": "Duplicate switch case",
+  "name_km": "case ស្ទួនក្នុង switch",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "case 1: ... case 1:",
+  "broken_code": "int x = 1;\nswitch (x) {\n    case 1:\n        break;\n    case 1:\n        break;\n}\n",
+  "corrected_code": "int x = 1;\nswitch (x) {\n    case 1:\n        break;\n    case 2:\n        break;\n}\n",
+  "compiler_output": "The switch statement contains multiple cases with the label value '1'",
+  "rules": [
+    {
+      "rule_id": "CS_024.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "DUPLICATE_SWITCH_CASE"
+      },
+      "adds": {
+        "diagnosis": "CS_024"
+      }
+    },
+    {
+      "rule_id": "CS_024.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_024"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "USE_UNIQUE_CASE"
+      }
+    }
+  ],
+  "cause_km": "switch មានតម្លៃ case 1 ពីរដង ដូច្នេះកម្មវិធីចងក្រងមិនដឹងថាត្រូវរត់សាខាណាមួយទេ។",
+  "cause_en": "The switch has the same case value 1 twice, so the compiler cannot know which branch to run.",
+  "fix_km": "ដាក់តម្លៃផ្សេងឲ្យ case ទីពីរ ដូចជា case 2។",
+  "fix_en": "Give the second case a different value, such as case 2.",
+  "source": {
+    "title": "cs0152",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0152"
+  }
+}

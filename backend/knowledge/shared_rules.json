@@ -3,63 +3,431 @@
     "rule_id": "ISSUE_01",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS1002" },
-    "adds": { "issue": "STATEMENT_NOT_ENDED" }
+    "conditions": {
+      "error_code": "CS1002"
+    },
+    "adds": {
+      "issue": "STATEMENT_NOT_ENDED"
+    }
   },
   {
     "rule_id": "ISSUE_02",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS0103" },
-    "adds": { "issue": "UNKNOWN_NAME" }
+    "conditions": {
+      "error_code": "CS0103"
+    },
+    "adds": {
+      "issue": "UNKNOWN_NAME"
+    }
   },
   {
     "rule_id": "ISSUE_03",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS0029", "place": "variable_value", "is_assignment": false },
-    "adds": { "issue": "TYPE_MISMATCH" }
+    "conditions": {
+      "error_code": "CS0029",
+      "place": "variable_value",
+      "is_assignment": false
+    },
+    "adds": {
+      "issue": "TYPE_MISMATCH"
+    }
   },
   {
     "rule_id": "ISSUE_04",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS0029", "place": "condition", "is_assignment": true },
-    "adds": { "issue": "ASSIGNMENT_IN_CONDITION" }
+    "conditions": {
+      "error_code": "CS0029",
+      "place": "condition",
+      "is_assignment": true
+    },
+    "adds": {
+      "issue": "ASSIGNMENT_IN_CONDITION"
+    }
   },
   {
     "rule_id": "ISSUE_05",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS0266" },
-    "adds": { "issue": "LOSSY_CONVERSION" }
+    "conditions": {
+      "error_code": "CS0266"
+    },
+    "adds": {
+      "issue": "LOSSY_CONVERSION"
+    }
   },
   {
     "rule_id": "ISSUE_06",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS1012" },
-    "adds": { "issue": "SINGLE_QUOTES_FOR_TEXT" }
+    "conditions": {
+      "error_code": "CS1012"
+    },
+    "adds": {
+      "issue": "SINGLE_QUOTES_FOR_TEXT"
+    }
   },
   {
     "rule_id": "ISSUE_07",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS1513" },
-    "adds": { "issue": "MISSING_CLOSE_BRACE" }
+    "conditions": {
+      "error_code": "CS1513"
+    },
+    "adds": {
+      "issue": "MISSING_CLOSE_BRACE"
+    }
   },
   {
     "rule_id": "ISSUE_08",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS1026" },
-    "adds": { "issue": "MISSING_CLOSE_PARENTHESIS" }
+    "conditions": {
+      "error_code": "CS1026"
+    },
+    "adds": {
+      "issue": "MISSING_CLOSE_PARENTHESIS"
+    }
   },
   {
     "rule_id": "ISSUE_09",
     "status": "draft",
     "priority": 100,
-    "conditions": { "error_code": "CS0117", "wrong_capitals": true },
-    "adds": { "issue": "UNKNOWN_NAME" }
+    "conditions": {
+      "error_code": "CS0117",
+      "wrong_capitals": true
+    },
+    "adds": {
+      "issue": "UNKNOWN_NAME"
+    }
+  },
+  {
+    "rule_id": "ISSUE_10",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0145"
+    },
+    "adds": {
+      "issue": "CONST_WITHOUT_VALUE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_11",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0128"
+    },
+    "adds": {
+      "issue": "DUPLICATE_LOCAL"
+    }
+  },
+  {
+    "rule_id": "ISSUE_12",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0020"
+    },
+    "adds": {
+      "issue": "DIVISION_BY_ZERO"
+    }
+  },
+  {
+    "rule_id": "ISSUE_13",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0019"
+    },
+    "adds": {
+      "issue": "OPERATOR_NOT_APPLICABLE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_14",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0201"
+    },
+    "adds": {
+      "issue": "INVALID_EXPRESSION_STATEMENT"
+    }
+  },
+  {
+    "rule_id": "ISSUE_15",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0131"
+    },
+    "adds": {
+      "issue": "INVALID_ASSIGNMENT_TARGET"
+    }
+  },
+  {
+    "rule_id": "ISSUE_16",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0029",
+      "place": "condition",
+      "is_assignment": false
+    },
+    "adds": {
+      "issue": "NON_BOOLEAN_CONDITION"
+    }
+  },
+  {
+    "rule_id": "ISSUE_17",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0152"
+    },
+    "adds": {
+      "issue": "DUPLICATE_SWITCH_CASE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_18",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0163"
+    },
+    "adds": {
+      "issue": "SWITCH_FALLTHROUGH"
+    }
+  },
+  {
+    "rule_id": "ISSUE_19",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0023"
+    },
+    "adds": {
+      "issue": "OPERATOR_NOT_APPLICABLE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_20",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0139"
+    },
+    "adds": {
+      "issue": "JUMP_OUTSIDE_LOOP"
+    }
+  },
+  {
+    "rule_id": "ISSUE_21",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS1579"
+    },
+    "adds": {
+      "issue": "FOREACH_NOT_ENUMERABLE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_22",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS1656"
+    },
+    "adds": {
+      "issue": "ASSIGN_TO_FOREACH_VARIABLE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_23",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0030"
+    },
+    "adds": {
+      "issue": "FOREACH_ELEMENT_TYPE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_24",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0136"
+    },
+    "adds": {
+      "issue": "VARIABLE_SHADOWING"
+    }
+  },
+  {
+    "rule_id": "ISSUE_25",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0159"
+    },
+    "adds": {
+      "issue": "MISSING_GOTO_LABEL"
+    }
+  },
+  {
+    "rule_id": "ISSUE_26",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0029",
+      "place": "other",
+      "is_assignment": false
+    },
+    "adds": {
+      "issue": "VALUE_TYPE_MISMATCH"
+    }
+  },
+  {
+    "rule_id": "ISSUE_27",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0847"
+    },
+    "adds": {
+      "issue": "ARRAY_SIZE_MISMATCH"
+    }
+  },
+  {
+    "rule_id": "ISSUE_28",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0200"
+    },
+    "adds": {
+      "issue": "READ_ONLY_INDEXER"
+    }
+  },
+  {
+    "rule_id": "ISSUE_29",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS1955"
+    },
+    "adds": {
+      "issue": "NON_INVOCABLE_MEMBER"
+    }
+  },
+  {
+    "rule_id": "ISSUE_30",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0029",
+      "place": "method_argument",
+      "is_assignment": false
+    },
+    "adds": {
+      "issue": "ARGUMENT_TYPE_MISMATCH"
+    }
+  },
+  {
+    "rule_id": "ISSUE_31",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS1586"
+    },
+    "adds": {
+      "issue": "ARRAY_NEEDS_SIZE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_32",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0161"
+    },
+    "adds": {
+      "issue": "MISSING_RETURN_PATH"
+    }
+  },
+  {
+    "rule_id": "ISSUE_33",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0127"
+    },
+    "adds": {
+      "issue": "VOID_RETURNS_VALUE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_34",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS7036"
+    },
+    "adds": {
+      "issue": "MISSING_ARGUMENT"
+    }
+  },
+  {
+    "rule_id": "ISSUE_35",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS1503"
+    },
+    "adds": {
+      "issue": "ARGUMENT_NOT_CONVERTIBLE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_36",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0126"
+    },
+    "adds": {
+      "issue": "RETURN_NEEDS_VALUE"
+    }
+  },
+  {
+    "rule_id": "ISSUE_37",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS0029",
+      "place": "return_value",
+      "is_assignment": false
+    },
+    "adds": {
+      "issue": "RETURN_TYPE_MISMATCH"
+    }
+  },
+  {
+    "rule_id": "ISSUE_38",
+    "status": "draft",
+    "priority": 100,
+    "conditions": {
+      "error_code": "CS1737"
+    },
+    "adds": {
+      "issue": "OPTIONAL_BEFORE_REQUIRED"
+    }
   }
 ]

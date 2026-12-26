@@ -1,0 +1,45 @@
+{
+  "id": "CS_011",
+  "category": "variable",
+  "lesson": "variables",
+  "topic": "declaring",
+  "name": "Duplicate local variable",
+  "name_km": "អថេរមូលដ្ឋានស្ទួន",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int age = 20; int age = 30;",
+  "broken_code": "int age = 20;\nint age = 30;\nConsole.WriteLine(age);\n",
+  "corrected_code": "int age = 20;\nint years = 30;\nConsole.WriteLine(years);\n",
+  "compiler_output": "A local variable or function named 'age' is already defined in this scope",
+  "rules": [
+    {
+      "rule_id": "CS_011.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "DUPLICATE_LOCAL"
+      },
+      "adds": {
+        "diagnosis": "CS_011"
+      }
+    },
+    {
+      "rule_id": "CS_011.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_011"
+      },
+      "adds": {
+        "category": "variable",
+        "advice": "RENAME_VARIABLE"
+      }
+    }
+  ],
+  "cause_km": "ឈ្មោះ age ត្រូវបានប្រើដោយអថេរផ្សេងក្នុងវិសាលភាពដូចគ្នា ដូច្នេះកម្មវិធីចងក្រងមិនអាចបែងចែកវាបានទេ។",
+  "cause_en": "The name age is already used by another variable in the same scope, so the compiler cannot tell them apart.",
+  "fix_km": "ដាក់ឈ្មោះផ្សេងឲ្យអថេរទីពីរ ដូចជា years។",
+  "fix_en": "Give the second variable a different name, such as years.",
+  "source": {
+    "title": "cs0128",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0128"
+  }
+}

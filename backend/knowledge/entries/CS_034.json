@@ -1,0 +1,47 @@
+{
+  "id": "CS_034",
+  "category": "data_type",
+  "lesson": "arrays-strings",
+  "topic": "arrays",
+  "name": "Wrong type in an int array",
+  "name_km": "ប្រភេទខុសក្នុងអារេ int",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int[] numbers = { 1, \"2\", 3 };",
+  "broken_code": "int[] numbers = { 1, \"2\", 3 };\nConsole.WriteLine(numbers[0]);\n",
+  "corrected_code": "int[] numbers = { 1, 2, 3 };\nConsole.WriteLine(numbers[0]);\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_034.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "VALUE_TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_034"
+      }
+    },
+    {
+      "rule_id": "CS_034.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_034"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "MATCH_ARRAY_TYPE"
+      }
+    }
+  ],
+  "cause_km": "int[] ផ្ទុកបានតែលេខ ({required_type}) ប៉ុន្តែធាតុមួយជាអត្ថបទ ({found_type})។",
+  "cause_en": "An int[] can hold only numbers ({required_type}), but one item is text ({found_type}).",
+  "fix_km": "ប្រើលេខក្នុងអារេ ឬប្រកាស string[] បើអ្នកត្រូវការអត្ថបទ។",
+  "fix_en": "Use numbers in the array, or declare string[] if you need text.",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

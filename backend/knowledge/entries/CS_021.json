@@ -1,0 +1,45 @@
+{
+  "id": "CS_021",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "expressions",
+  "name": "Assigning to a number",
+  "name_km": "ដាក់តម្លៃទៅលេខ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "5 = 10;",
+  "broken_code": "5 = 10;\n",
+  "corrected_code": "int x = 10;\nConsole.WriteLine(x);\n",
+  "compiler_output": "The left-hand side of an assignment must be a variable, property or indexer",
+  "rules": [
+    {
+      "rule_id": "CS_021.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "INVALID_ASSIGNMENT_TARGET"
+      },
+      "adds": {
+        "diagnosis": "CS_021"
+      }
+    },
+    {
+      "rule_id": "CS_021.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_021"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "ASSIGN_TO_VARIABLE"
+      }
+    }
+  ],
+  "cause_km": "ខាងឆ្វេងនៃ = ត្រូវជាកន្លែងដែលអាចផ្ទុកតម្លៃបាន ដូចជាអថេរ មិនមែនលេខដូចជា 5 ទេ។",
+  "cause_en": "The left side of = must be a place that can hold a value, such as a variable, not a number like 5.",
+  "fix_km": "ប្រកាសអថេរ ហើយដាក់តម្លៃឲ្យវា៖ int x = 10;។",
+  "fix_en": "Declare a variable and assign to it: int x = 10;.",
+  "source": {
+    "title": "cs0131",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0131"
+  }
+}

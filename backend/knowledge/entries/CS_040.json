@@ -1,0 +1,45 @@
+{
+  "id": "CS_040",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "defining",
+  "name": "Not all paths return a value",
+  "name_km": "មិនមាន return គ្រប់ផ្លូវ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (ok) return 1; (no final return)",
+  "broken_code": "int GetNumber(bool ok) {\n    if (ok) {\n        return 1;\n    }\n}\nConsole.WriteLine(GetNumber(true));\n",
+  "corrected_code": "int GetNumber(bool ok) {\n    if (ok) {\n        return 1;\n    }\n    return 0;\n}\nConsole.WriteLine(GetNumber(true));\n",
+  "compiler_output": "'GetNumber(bool)': not all code paths return a value",
+  "rules": [
+    {
+      "rule_id": "CS_040.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "MISSING_RETURN_PATH"
+      },
+      "adds": {
+        "diagnosis": "CS_040"
+      }
+    },
+    {
+      "rule_id": "CS_040.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_040"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "ADD_FINAL_RETURN"
+      }
+    }
+  ],
+  "cause_km": "method ត្រូវ return int ប៉ុន្តែនៅពេល ok ជា false method បញ្ចប់ដោយគ្មាន return អ្វីទេ។",
+  "cause_en": "The method returns int, but when ok is false the method ends without returning anything.",
+  "fix_km": "បន្ថែម return នៅចុងបញ្ចប់ ដូចជា return 0;។",
+  "fix_en": "Add a return at the end, such as return 0;.",
+  "source": {
+    "title": "cs0161",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0161"
+  }
+}

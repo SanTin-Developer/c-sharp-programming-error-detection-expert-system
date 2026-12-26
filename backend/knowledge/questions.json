@@ -39,8 +39,16 @@
       "example_en": "For example: if (age = 20)",
       "example_km": "ឧទាហរណ៍៖ if (age = 20)",
       "options": [
-        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
-        { "value": false, "label_en": "No", "label_km": "ទេ" }
+        {
+          "value": true,
+          "label_en": "Yes",
+          "label_km": "បាទ/ចាស"
+        },
+        {
+          "value": false,
+          "label_en": "No",
+          "label_km": "ទេ"
+        }
       ]
     },
     "wrong_capitals": {
@@ -49,8 +57,16 @@
       "example_en": "For example: console instead of Console",
       "example_km": "ឧទាហរណ៍៖ console ជំនួស Console",
       "options": [
-        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
-        { "value": false, "label_en": "No", "label_km": "ទេ" }
+        {
+          "value": true,
+          "label_en": "Yes",
+          "label_km": "បាទ/ចាស"
+        },
+        {
+          "value": false,
+          "label_en": "No",
+          "label_km": "ទេ"
+        }
       ]
     },
     "found_type": {
@@ -95,8 +111,16 @@
       "example_en": "For example: if (true) { ...",
       "example_km": "ឧទាហរណ៍៖ if (true) { ...",
       "options": [
-        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
-        { "value": false, "label_en": "No", "label_km": "ទេ" }
+        {
+          "value": true,
+          "label_en": "Yes",
+          "label_km": "បាទ/ចាស"
+        },
+        {
+          "value": false,
+          "label_en": "No",
+          "label_km": "ទេ"
+        }
       ]
     },
     "unclosed_parenthesis": {
@@ -105,56 +129,405 @@
       "example_en": "For example: Console.WriteLine(\"Hi\";",
       "example_km": "ឧទាហរណ៍៖ Console.WriteLine(\"Hi\";",
       "options": [
-        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
-        { "value": false, "label_en": "No", "label_km": "ទេ" }
+        {
+          "value": true,
+          "label_en": "Yes",
+          "label_km": "បាទ/ចាស"
+        },
+        {
+          "value": false,
+          "label_en": "No",
+          "label_km": "ទេ"
+        }
       ]
+    },
+    "operator": {
+      "question_en": "Which operator is named in the error?",
+      "question_km": "តើសញ្ញាប្រមាណវិធីណាដែលបានលើកក្នុងកំហុសនេះ?",
+      "example_en": "For example: &&, ==, %",
+      "example_km": "ឧទាហរណ៍៖ &&, ==, %"
+    },
+    "left_type": {
+      "question_en": "What type is on the left of the operator?",
+      "question_km": "តើប្រភេទអ្វីនៅខាងឆ្វេងសញ្ញាប្រមាណវិធី?",
+      "example_en": "For example: int, bool",
+      "example_km": "ឧទាហរណ៍៖ int, bool"
+    },
+    "right_type": {
+      "question_en": "What type is on the right of the operator?",
+      "question_km": "តើប្រភេទអ្វីនៅខាងស្ដាំសញ្ញាប្រមាណវិធី?",
+      "example_en": "For example: int, string",
+      "example_km": "ឧទាហរណ៍៖ int, string"
+    },
+    "operand_type": {
+      "question_en": "What type is after the operator?",
+      "question_km": "តើប្រភេទអ្វីនៅក្រោយសញ្ញាប្រមាណវិធី?",
+      "example_en": "For example: int, string",
+      "example_km": "ឧទាហរណ៍៖ int, string"
     }
   },
   "symptoms": [
     {
       "id": "missing_semicolon",
       "entry": "CS_001",
-      "evidence": { "issue": "STATEMENT_NOT_ENDED" }
+      "evidence": {
+        "issue": "STATEMENT_NOT_ENDED"
+      }
     },
     {
       "id": "missing_closing_brace",
       "entry": "CS_002",
-      "evidence": { "issue": "MISSING_CLOSE_BRACE" }
+      "evidence": {
+        "issue": "MISSING_CLOSE_BRACE"
+      }
     },
     {
       "id": "missing_closing_parenthesis",
       "entry": "CS_003",
-      "evidence": { "issue": "MISSING_CLOSE_PARENTHESIS" }
+      "evidence": {
+        "issue": "MISSING_CLOSE_PARENTHESIS"
+      }
     },
     {
       "id": "single_quotes_for_text",
       "entry": "CS_004",
-      "evidence": { "issue": "SINGLE_QUOTES_FOR_TEXT" }
+      "evidence": {
+        "issue": "SINGLE_QUOTES_FOR_TEXT"
+      }
     },
     {
       "id": "wrong_capitals",
       "entry": "CS_005",
-      "evidence": { "issue": "UNKNOWN_NAME", "wrong_capitals": true }
+      "evidence": {
+        "issue": "UNKNOWN_NAME",
+        "wrong_capitals": true
+      }
     },
     {
       "id": "undeclared_name",
       "entry": "CS_006",
-      "evidence": { "issue": "UNKNOWN_NAME", "wrong_capitals": false }
+      "evidence": {
+        "issue": "UNKNOWN_NAME",
+        "wrong_capitals": false
+      }
     },
     {
       "id": "text_in_number",
       "entry": "CS_007",
-      "evidence": { "issue": "TYPE_MISMATCH", "found_type": "string", "required_type": "int" }
+      "evidence": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      }
     },
     {
       "id": "assignment_in_condition",
       "entry": "CS_008",
-      "evidence": { "issue": "ASSIGNMENT_IN_CONDITION" }
+      "evidence": {
+        "issue": "ASSIGNMENT_IN_CONDITION"
+      }
     },
     {
       "id": "decimal_in_whole_number",
       "entry": "CS_009",
-      "evidence": { "issue": "LOSSY_CONVERSION", "found_type": "double", "required_type": "int" }
+      "evidence": {
+        "issue": "LOSSY_CONVERSION",
+        "found_type": "double",
+        "required_type": "int"
+      }
+    },
+    {
+      "id": "const_no_value",
+      "entry": "CS_010",
+      "evidence": {
+        "issue": "CONST_WITHOUT_VALUE"
+      }
+    },
+    {
+      "id": "duplicate_variable",
+      "entry": "CS_011",
+      "evidence": {
+        "issue": "DUPLICATE_LOCAL"
+      }
+    },
+    {
+      "id": "input_to_double",
+      "entry": "CS_012",
+      "evidence": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "double"
+      }
+    },
+    {
+      "id": "number_in_string",
+      "entry": "CS_013",
+      "evidence": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "int",
+        "required_type": "string"
+      }
+    },
+    {
+      "id": "number_in_bool",
+      "entry": "CS_014",
+      "evidence": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "int",
+        "required_type": "bool"
+      }
+    },
+    {
+      "id": "text_in_char",
+      "entry": "CS_015",
+      "evidence": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "char"
+      }
+    },
+    {
+      "id": "division_by_zero",
+      "entry": "CS_016",
+      "evidence": {
+        "issue": "DIVISION_BY_ZERO"
+      }
+    },
+    {
+      "id": "and_with_numbers",
+      "entry": "CS_017",
+      "evidence": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "&&",
+        "left_type": "int",
+        "right_type": "int"
+      }
+    },
+    {
+      "id": "chained_comparison",
+      "entry": "CS_018",
+      "evidence": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": ">",
+        "left_type": "bool",
+        "right_type": "int"
+      }
+    },
+    {
+      "id": "modulo_with_text",
+      "entry": "CS_019",
+      "evidence": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "%",
+        "left_type": "int",
+        "right_type": "string"
+      }
+    },
+    {
+      "id": "value_not_used",
+      "entry": "CS_020",
+      "evidence": {
+        "issue": "INVALID_EXPRESSION_STATEMENT"
+      }
+    },
+    {
+      "id": "assign_to_number",
+      "entry": "CS_021",
+      "evidence": {
+        "issue": "INVALID_ASSIGNMENT_TARGET"
+      }
+    },
+    {
+      "id": "number_as_condition",
+      "entry": "CS_022",
+      "evidence": {
+        "issue": "NON_BOOLEAN_CONDITION",
+        "found_type": "int",
+        "required_type": "bool"
+      }
+    },
+    {
+      "id": "text_as_condition",
+      "entry": "CS_023",
+      "evidence": {
+        "issue": "NON_BOOLEAN_CONDITION",
+        "found_type": "string",
+        "required_type": "bool"
+      }
+    },
+    {
+      "id": "duplicate_case",
+      "entry": "CS_024",
+      "evidence": {
+        "issue": "DUPLICATE_SWITCH_CASE"
+      }
+    },
+    {
+      "id": "missing_break",
+      "entry": "CS_025",
+      "evidence": {
+        "issue": "SWITCH_FALLTHROUGH"
+      }
+    },
+    {
+      "id": "compare_number_text",
+      "entry": "CS_026",
+      "evidence": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "==",
+        "left_type": "int",
+        "right_type": "string"
+      }
+    },
+    {
+      "id": "not_on_number",
+      "entry": "CS_027",
+      "evidence": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "!",
+        "operand_type": "int"
+      }
+    },
+    {
+      "id": "break_outside_loop",
+      "entry": "CS_028",
+      "evidence": {
+        "issue": "JUMP_OUTSIDE_LOOP"
+      }
+    },
+    {
+      "id": "foreach_over_number",
+      "entry": "CS_029",
+      "evidence": {
+        "issue": "FOREACH_NOT_ENUMERABLE"
+      }
+    },
+    {
+      "id": "change_foreach_variable",
+      "entry": "CS_030",
+      "evidence": {
+        "issue": "ASSIGN_TO_FOREACH_VARIABLE"
+      }
+    },
+    {
+      "id": "foreach_wrong_type",
+      "entry": "CS_031",
+      "evidence": {
+        "issue": "FOREACH_ELEMENT_TYPE"
+      }
+    },
+    {
+      "id": "loop_name_reused",
+      "entry": "CS_032",
+      "evidence": {
+        "issue": "VARIABLE_SHADOWING"
+      }
+    },
+    {
+      "id": "goto_missing_label",
+      "entry": "CS_033",
+      "evidence": {
+        "issue": "MISSING_GOTO_LABEL"
+      }
+    },
+    {
+      "id": "wrong_array_type",
+      "entry": "CS_034",
+      "evidence": {
+        "issue": "VALUE_TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      }
+    },
+    {
+      "id": "array_size_mismatch",
+      "entry": "CS_035",
+      "evidence": {
+        "issue": "ARRAY_SIZE_MISMATCH"
+      }
+    },
+    {
+      "id": "change_string_character",
+      "entry": "CS_036",
+      "evidence": {
+        "issue": "READ_ONLY_INDEXER"
+      }
+    },
+    {
+      "id": "length_with_parentheses",
+      "entry": "CS_037",
+      "evidence": {
+        "issue": "NON_INVOCABLE_MEMBER"
+      }
+    },
+    {
+      "id": "text_array_index",
+      "entry": "CS_038",
+      "evidence": {
+        "issue": "ARGUMENT_TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      }
+    },
+    {
+      "id": "empty_array_creation",
+      "entry": "CS_039",
+      "evidence": {
+        "issue": "ARRAY_NEEDS_SIZE"
+      }
+    },
+    {
+      "id": "missing_return",
+      "entry": "CS_040",
+      "evidence": {
+        "issue": "MISSING_RETURN_PATH"
+      }
+    },
+    {
+      "id": "void_returns_value",
+      "entry": "CS_041",
+      "evidence": {
+        "issue": "VOID_RETURNS_VALUE"
+      }
+    },
+    {
+      "id": "missing_argument",
+      "entry": "CS_042",
+      "evidence": {
+        "issue": "MISSING_ARGUMENT"
+      }
+    },
+    {
+      "id": "wrong_argument_type",
+      "entry": "CS_043",
+      "evidence": {
+        "issue": "ARGUMENT_NOT_CONVERTIBLE",
+        "found_type": "string",
+        "required_type": "int"
+      }
+    },
+    {
+      "id": "return_without_value",
+      "entry": "CS_044",
+      "evidence": {
+        "issue": "RETURN_NEEDS_VALUE"
+      }
+    },
+    {
+      "id": "wrong_return_type",
+      "entry": "CS_045",
+      "evidence": {
+        "issue": "RETURN_TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      }
+    },
+    {
+      "id": "optional_before_required",
+      "entry": "CS_046",
+      "evidence": {
+        "issue": "OPTIONAL_BEFORE_REQUIRED"
+      }
     }
   ]
 }

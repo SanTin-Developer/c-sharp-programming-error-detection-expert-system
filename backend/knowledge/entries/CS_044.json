@@ -1,0 +1,45 @@
+{
+  "id": "CS_044",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "defining",
+  "name": "return without a value",
+  "name_km": "return គ្មានតម្លៃ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int GetNumber() { return; }",
+  "broken_code": "int GetNumber() {\n    return;\n}\nConsole.WriteLine(GetNumber());\n",
+  "corrected_code": "int GetNumber() {\n    return 1;\n}\nConsole.WriteLine(GetNumber());\n",
+  "compiler_output": "An object of a type convertible to 'int' is required",
+  "rules": [
+    {
+      "rule_id": "CS_044.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "RETURN_NEEDS_VALUE"
+      },
+      "adds": {
+        "diagnosis": "CS_044"
+      }
+    },
+    {
+      "rule_id": "CS_044.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_044"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "RETURN_VALUE"
+      }
+    }
+  ],
+  "cause_km": "GetNumber សន្យា return int ប៉ុន្តែ return; មិនផ្ដល់តម្លៃអ្វីទេ។",
+  "cause_en": "GetNumber promises an int, but return; gives no value.",
+  "fix_km": "return តម្លៃមួយ៖ return 1;។",
+  "fix_en": "Return a value: return 1;.",
+  "source": {
+    "title": "cs0126",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0126"
+  }
+}

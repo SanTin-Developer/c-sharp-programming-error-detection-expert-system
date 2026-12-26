@@ -1,0 +1,47 @@
+{
+  "id": "CS_013",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "declaring",
+  "name": "Number stored in a string variable",
+  "name_km": "លេខដាក់ក្នុងអថេរ string",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "string name = 123;",
+  "broken_code": "string name = 123;\nConsole.WriteLine(name);\n",
+  "corrected_code": "string name = \"123\";\nConsole.WriteLine(name);\n",
+  "compiler_output": "Cannot implicitly convert type 'int' to 'string'",
+  "rules": [
+    {
+      "rule_id": "CS_013.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "int",
+        "required_type": "string"
+      },
+      "adds": {
+        "diagnosis": "CS_013"
+      }
+    },
+    {
+      "rule_id": "CS_013.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_013"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "QUOTE_NUMBER"
+      }
+    }
+  ],
+  "cause_km": "អថេរនេះជា string ({required_type}) ដូច្នេះតម្លៃត្រូវជាអត្ថបទ មិនមែនលេខ ({found_type}) ទេ។",
+  "cause_en": "The variable is a string ({required_type}), so its value must be text, not a number ({found_type}).",
+  "fix_km": "ដាក់លេខក្នុងសញ្ញាសម្រង់ពីរ៖ \"123\"។",
+  "fix_en": "Put the number in double quotes: \"123\".",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

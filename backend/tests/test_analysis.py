@@ -33,9 +33,9 @@ def test_examples_without_compiler_errors(analyze):
     ('int age = "20";\nConsole.WriteLine(age);\n', ["CS_007"]),
     ('int age = 18;\nif (age = 20) {\n    Console.WriteLine("Adult");\n}\n', ["CS_008"]),
     ("int price = 9.99;\nConsole.WriteLine(price);\n", ["CS_009"]),
-    # Real compiler errors outside the starter knowledge base keep the compiler message.
+    # Real compiler errors outside the knowledge base keep the compiler message.
     ('Console.PrintLine("Hi");\n', [None]),
-    ("bool flag = 5;\nConsole.WriteLine(flag);\n", [None]),
+    ("bool flag = 5;\nConsole.WriteLine(flag);\n", ["CS_014"]),
     ("int x = ;\n", [None]),
 ])
 def test_diagnosis_fits_the_mistake(code, expected, analyze):

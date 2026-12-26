@@ -1,0 +1,45 @@
+{
+  "id": "CS_025",
+  "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "switch",
+  "name": "Missing break in switch",
+  "name_km": "ខ្វះ break ក្នុង switch",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "case 1: Console.WriteLine(...);",
+  "broken_code": "int x = 1;\nswitch (x) {\n    case 1:\n        Console.WriteLine(\"One\");\n    case 2:\n        Console.WriteLine(\"Two\");\n        break;\n}\n",
+  "corrected_code": "int x = 1;\nswitch (x) {\n    case 1:\n        Console.WriteLine(\"One\");\n        break;\n    case 2:\n        Console.WriteLine(\"Two\");\n        break;\n}\n",
+  "compiler_output": "Control cannot fall through from one case label ('case 1:') to another",
+  "rules": [
+    {
+      "rule_id": "CS_025.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "SWITCH_FALLTHROUGH"
+      },
+      "adds": {
+        "diagnosis": "CS_025"
+      }
+    },
+    {
+      "rule_id": "CS_025.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_025"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "ADD_BREAK"
+      }
+    }
+  ],
+  "cause_km": "ក្នុង C# case មិនអាចបន្តទៅ case បន្ទាប់បានទេ លុះត្រាតែវាបញ្ចប់ដោយ break, return ឬ throw។",
+  "cause_en": "In C#, a case cannot continue into the next case unless it ends with break, return or throw.",
+  "fix_km": "បន្ថែម break; នៅចុង case។",
+  "fix_en": "Add break; at the end of the case.",
+  "source": {
+    "title": "cs0163",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0163"
+  }
+}

@@ -1,8 +1,9 @@
 # C# Error Expert
 
-An expert system that detects and explains C# programming errors. It teaches the first C# lessons
-and explains common beginner mistakes in C# code, in Khmer or English, using IF-THEN rules. It is an
-academic prototype, not a replacement for a compiler.
+An expert system that detects and explains C# programming errors. It teaches C# lessons 1–7
+(Basics, Variables, Operators, Conditions, Loops, Arrays and Strings, Methods) and explains common
+beginner mistakes in C# code, in Khmer or English, using IF-THEN rules. It is an academic prototype,
+not a replacement for a compiler.
 
 The student writes code in the editor (or opens an example) and presses **វិភាគកូដ** (Analyze Code).
 The real C# compiler (Roslyn, through the Flask backend) reports its diagnostics. The expert system
@@ -15,8 +16,12 @@ matches an error, its compiler message is shown with a note that no rule exists 
 Roslyn to get diagnostics and does not emit a program, and the backend has no endpoint that runs
 code. Do not add code execution without a real sandbox.
 
-The first lesson is built (C# Basics: 5 topics and 9 mistakes, `CS_001`–`CS_009`). The remaining
-lessons and mistakes still need to be written for C#; see `backend/knowledge/error-list.md`.
+For a short overview of the objective, problem, structure, flow, layers and database, see
+`PROJECT_OVERVIEW.md`.
+
+The knowledge base covers all 7 lessons: 19 topics and 46 mistakes (`CS_001`–`CS_046`) with 130
+rules, 20 facts and 46 symptom examples. All entries and rules are still marked `draft`; see
+`backend/knowledge/error-list.md`.
 
 ## Requirements
 
@@ -209,7 +214,7 @@ as a misspelled fact, the backend stops and says which file and why.
 | `shared_rules.json` | Rules that several entries build on |
 | `facts.json` | Every fact a rule or text can use, with its meaning |
 | `questions.json` | Questions for missing evidence and common examples shown when no rule matches |
-| `error-list.md` | The overview for the team, including what is still to port |
+| `error-list.md` | All lessons and mistakes in the knowledge base |
 
 ## Add or change a topic
 

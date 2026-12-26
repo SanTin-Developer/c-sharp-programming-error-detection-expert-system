@@ -1,0 +1,45 @@
+{
+  "id": "CS_010",
+  "category": "variable",
+  "lesson": "variables",
+  "topic": "declaring",
+  "name": "Const without a value",
+  "name_km": "const គ្មានតម្លៃ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "const int Max;",
+  "broken_code": "const int Max;\nConsole.WriteLine(Max);\n",
+  "corrected_code": "const int Max = 10;\nConsole.WriteLine(Max);\n",
+  "compiler_output": "A const field requires a value to be provided",
+  "rules": [
+    {
+      "rule_id": "CS_010.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "CONST_WITHOUT_VALUE"
+      },
+      "adds": {
+        "diagnosis": "CS_010"
+      }
+    },
+    {
+      "rule_id": "CS_010.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_010"
+      },
+      "adds": {
+        "category": "variable",
+        "advice": "GIVE_CONST_VALUE"
+      }
+    }
+  ],
+  "cause_km": "const ត្រូវតែបានតម្លៃនៅពេលប្រកាស ព្រោះវាមិនអាចប្ដូរតម្លៃក្រោយមកបានទេ។",
+  "cause_en": "A const must get its value when it is declared, because it can never change later.",
+  "fix_km": "ដាក់តម្លៃក្រោយ = ដូចជា const int Max = 10;។",
+  "fix_en": "Put a value after =, as in const int Max = 10;.",
+  "source": {
+    "title": "cs0145",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0145"
+  }
+}

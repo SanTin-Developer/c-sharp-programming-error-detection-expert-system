@@ -132,6 +132,15 @@ internal static class Program
             case "CS0266":
                 AddConversion(facts, message, rawSpan);
                 break;
+            case "CS0019":
+                AddBinaryOperator(facts, message);
+                break;
+            case "CS0023":
+                AddUnaryOperator(facts, message);
+                break;
+            case "CS1503":
+                AddArgumentConversion(facts, message, rawSpan);
+                break;
         }
 
         var lineIndex = text.Lines.GetLineFromPosition(Math.Clamp(rawSpan.Start, 0, text.Length)).LineNumber;
@@ -455,6 +464,37 @@ internal static class Program
     private static void AddConversion(Dictionary<string, object?> facts, string message, TextSpan span)
     {
         var match = Regex.Match(message, @"Cannot implicitly convert type '(.+)' to '(.+)'");
+        if (match.Success)
+        {
+            facts["found_type"] = match.Groups[1].Value;
+            facts["required_type"] = match.Groups[2].Value;
+        }
+        AddPlace(facts, span);
+    }
+
+    /** 5 && 10 or 5 > 3 > 1: the operator and the two types around it. */
+    private static void AddBinaryOperator(Dictionary<string, object?> facts, string message)
+    {
+        var match = Regex.Match(message, @"^Operator '(.+?)' cannot be applied to operands of type '(.+)' and '(.+)'$");
+        if (!match.Success) return;
+        facts["operator"] = match.Groups[1].Value;
+        facts["left_type"] = match.Groups[2].Value;
+        facts["right_type"] = match.Groups[3].Value;
+    }
+
+    /** !5: the operator and the type it cannot be applied to. */
+    private static void AddUnaryOperator(Dictionary<string, object?> facts, string message)
+    {
+        var match = Regex.Match(message, @"^Operator '(.+?)' cannot be applied to operand of type '(.+)'$");
+        if (!match.Success) return;
+        facts["operator"] = match.Groups[1].Value;
+        facts["operand_type"] = match.Groups[2].Value;
+    }
+
+    /** Show("20"): the type that was passed and the type the parameter needs. */
+    private static void AddArgumentConversion(Dictionary<string, object?> facts, string message, TextSpan span)
+    {
+        var match = Regex.Match(message, @"cannot convert from '(.+)' to '(.+)'");
         if (match.Success)
         {
             facts["found_type"] = match.Groups[1].Value;

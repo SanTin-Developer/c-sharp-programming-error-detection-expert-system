@@ -1,0 +1,45 @@
+{
+  "id": "CS_029",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "foreach",
+  "name": "foreach over a number",
+  "name_km": "foreach លើលេខ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "foreach (int n in 5)",
+  "broken_code": "foreach (int n in 5) {\n    Console.WriteLine(n);\n}\n",
+  "corrected_code": "foreach (int n in new[] { 1, 2 }) {\n    Console.WriteLine(n);\n}\n",
+  "compiler_output": "foreach statement cannot operate on variables of type 'int' because 'int' does not contain a public instance or extension definition for 'GetEnumerator'",
+  "rules": [
+    {
+      "rule_id": "CS_029.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "FOREACH_NOT_ENUMERABLE"
+      },
+      "adds": {
+        "diagnosis": "CS_029"
+      }
+    },
+    {
+      "rule_id": "CS_029.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_029"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "USE_COLLECTION"
+      }
+    }
+  ],
+  "cause_km": "foreach ត្រូវការអ្វីមួយដែលអាចដើរកាត់បាន ដូចជាអារេ ឬបណ្ដុំ ប៉ុន្តែវាទទួលបានលេខ int តែមួយ។",
+  "cause_en": "foreach needs something it can go through, like an array or collection, but it was given a single int.",
+  "fix_km": "ប្រើអារេ ឬបណ្ដុំ៖ foreach (int n in new[] {{ 1, 2 }})។",
+  "fix_en": "Use an array or collection: foreach (int n in new[] {{ 1, 2 }}).",
+  "source": {
+    "title": "cs1579",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1579"
+  }
+}

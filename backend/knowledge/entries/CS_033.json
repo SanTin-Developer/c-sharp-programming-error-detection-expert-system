@@ -1,0 +1,45 @@
+{
+  "id": "CS_033",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "jumps",
+  "name": "goto to a missing label",
+  "name_km": "goto ទៅ label ដែលមិនមាន",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "goto Missing;",
+  "broken_code": "goto Missing;\nConsole.WriteLine(\"done\");\n",
+  "corrected_code": "goto Done;\nDone:\nConsole.WriteLine(\"done\");\n",
+  "compiler_output": "No such label 'Missing' within the scope of the goto statement",
+  "rules": [
+    {
+      "rule_id": "CS_033.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "MISSING_GOTO_LABEL"
+      },
+      "adds": {
+        "diagnosis": "CS_033"
+      }
+    },
+    {
+      "rule_id": "CS_033.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_033"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "ADD_OR_FIX_LABEL"
+      }
+    }
+  ],
+  "cause_km": "goto Missing លោតទៅ label ដែលមិនមាននៅក្នុង method នេះទេ។",
+  "cause_en": "goto Missing jumps to a label that does not exist in this method.",
+  "fix_km": "បន្ថែម label Missing: ឬកែអក្សរឲ្យត្រូវ ឬប្រើរង្វិលជុំជំនួសវិញ។",
+  "fix_en": "Add the label Missing: or fix its spelling, or use a loop instead.",
+  "source": {
+    "title": "cs0159",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0159"
+  }
+}

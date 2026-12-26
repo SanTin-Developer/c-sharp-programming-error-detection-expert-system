@@ -1,0 +1,48 @@
+{
+  "id": "CS_026",
+  "category": "operator",
+  "lesson": "conditions",
+  "topic": "if-else",
+  "name": "Comparing number with text",
+  "name_km": "ប្រៀបធៀបលេខជាមួយអត្ថបទ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (age == \"18\")",
+  "broken_code": "int age = 18;\nif (age == \"18\") {\n    Console.WriteLine(\"Adult\");\n}\n",
+  "corrected_code": "int age = 18;\nif (age == 18) {\n    Console.WriteLine(\"Adult\");\n}\n",
+  "compiler_output": "Operator '==' cannot be applied to operands of type 'int' and 'string'",
+  "rules": [
+    {
+      "rule_id": "CS_026.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "==",
+        "left_type": "int",
+        "right_type": "string"
+      },
+      "adds": {
+        "diagnosis": "CS_026"
+      }
+    },
+    {
+      "rule_id": "CS_026.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_026"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "COMPARE_SAME_TYPE"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា '{operator}' មិនអាចប្រៀបធៀប {left_type} ជាមួយ {right_type} បានទេ តម្លៃសងខាងត្រូវមានប្រភេទត្រូវគ្នា។",
+  "cause_en": "The operator '{operator}' cannot compare {left_type} with {right_type}; both sides must have compatible types.",
+  "fix_km": "ប្រៀបធៀបតម្លៃប្រភេទដូចគ្នា៖ if (age == 18)។",
+  "fix_en": "Compare values of the same type: if (age == 18).",
+  "source": {
+    "title": "cs0019",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0019"
+  }
+}

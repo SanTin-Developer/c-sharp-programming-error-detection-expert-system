@@ -1,0 +1,48 @@
+{
+  "id": "CS_019",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "arithmetic",
+  "name": "Modulo with text",
+  "name_km": "ប្រើ % ជាមួយអត្ថបទ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int r = 10 % \"3\";",
+  "broken_code": "int r = 10 % \"3\";\nConsole.WriteLine(r);\n",
+  "corrected_code": "int r = 10 % 3;\nConsole.WriteLine(r);\n",
+  "compiler_output": "Operator '%' cannot be applied to operands of type 'int' and 'string'",
+  "rules": [
+    {
+      "rule_id": "CS_019.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "%",
+        "left_type": "int",
+        "right_type": "string"
+      },
+      "adds": {
+        "diagnosis": "CS_019"
+      }
+    },
+    {
+      "rule_id": "CS_019.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_019"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "REMOVE_QUOTES"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា '{operator}' ត្រូវការលេខសងខាង ប៉ុន្តែវាទទួលបាន {left_type} និង {right_type}។",
+  "cause_en": "The operator '{operator}' needs numbers on both sides, but it received {left_type} and {right_type}.",
+  "fix_km": "ដកសញ្ញាសម្រង់ចេញពីលេខ៖ 10 % 3។",
+  "fix_en": "Remove the quotes from the number: 10 % 3.",
+  "source": {
+    "title": "cs0019",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0019"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "CS_028",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "jumps",
+  "name": "break outside a loop",
+  "name_km": "ប្រើ break ក្រៅរង្វិលជុំ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "break;",
+  "broken_code": "break;\nConsole.WriteLine(\"done\");\n",
+  "corrected_code": "for (int i = 0; i < 3; i++) {\n    break;\n}\n",
+  "compiler_output": "No enclosing loop out of which to break or continue",
+  "rules": [
+    {
+      "rule_id": "CS_028.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "JUMP_OUTSIDE_LOOP"
+      },
+      "adds": {
+        "diagnosis": "CS_028"
+      }
+    },
+    {
+      "rule_id": "CS_028.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_028"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "MOVE_INTO_LOOP"
+      }
+    }
+  ],
+  "cause_km": "break និង continue អនុញ្ញាតតែក្នុងរង្វិលជុំ ឬ switch ប៉ុណ្ណោះ ហើយនៅទីនេះគ្មានរង្វិលជុំព័ទ្ធជុំវិញទេ។",
+  "cause_en": "break and continue are only allowed inside a loop or switch; there is no loop around this one.",
+  "fix_km": "ដាក់វាក្នុងរង្វិលជុំ ឬដកវាចេញនៅពេលកូដមិននៅក្នុងរង្វិលជុំ។",
+  "fix_en": "Put it inside a loop, or remove it when the code is not in a loop.",
+  "source": {
+    "title": "cs0139",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0139"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "arrays-strings",
+  "number": 6,
+  "name": "Arrays and Strings",
+  "name_km": "អារេ និងខ្សែអក្សរ",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "arrays",
+      "title_en": "Arrays",
+      "title_km": "អារេ",
+      "text_en": "An array stores several values of the same type. You make it with a type and square brackets, and read it with an index starting at 0.",
+      "text_km": "អារេផ្ទុកតម្លៃជាច្រើនដែលមានប្រភេទដូចគ្នា។ អ្នកបង្កើតវាដោយប្រភេទ និងវង់ក្រចកការ៉េ ហើយអានវាដោយសន្ទស្សន៍ចាប់ពី 0។",
+      "parts": [
+        {
+          "code": "int[] scores",
+          "means_en": "An array of whole numbers",
+          "means_km": "អារេលេខគត់"
+        },
+        {
+          "code": "scores[1]",
+          "means_en": "The second item (index 1)",
+          "means_km": "ធាតុទីពីរ (សន្ទស្សន៍ 1)"
+        },
+        {
+          "code": "scores.Length",
+          "means_en": "How many items are in the array",
+          "means_km": "ចំនួនធាតុក្នុងអារេ"
+        }
+      ],
+      "code": "int[] scores = { 80, 90, 100 };\nConsole.WriteLine(scores.Length);\nConsole.WriteLine(scores[1]);\n",
+      "output": "3\n90\n"
+    },
+    {
+      "id": "strings",
+      "title_en": "Strings",
+      "title_km": "ខ្សែអក្សរ",
+      "text_en": "A string is text inside double quotes. Its characters are read with [index], but a string cannot be changed in place.",
+      "text_km": "ខ្សែអក្សរជាអត្ថបទក្នុងសញ្ញាសម្រង់ពីរ។ តួអក្សររបស់វាអានបានដោយ [index] ប៉ុន្តែខ្សែអក្សរមិនអាចប្ដូរនៅកន្លែងដដែលបានទេ។",
+      "parts": [
+        {
+          "code": "string name",
+          "means_en": "A text variable",
+          "means_km": "អថេរអត្ថបទ"
+        },
+        {
+          "code": "name.Length",
+          "means_en": "How many characters are in it",
+          "means_km": "ចំនួនតួអក្សរ"
+        },
+        {
+          "code": "name[0]",
+          "means_en": "The first character",
+          "means_km": "តួអក្សរទីមួយ"
+        }
+      ],
+      "code": "string name = \"Dara\";\nConsole.WriteLine(name.Length);\nConsole.WriteLine(name[0]);\n",
+      "output": "4\nD\n"
+    }
+  ]
+}

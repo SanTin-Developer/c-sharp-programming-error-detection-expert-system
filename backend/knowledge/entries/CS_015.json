@@ -1,0 +1,47 @@
+{
+  "id": "CS_015",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "declaring",
+  "name": "Text stored in a char variable",
+  "name_km": "អត្ថបទដាក់ក្នុងអថេរ char",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "char grade = \"A\";",
+  "broken_code": "char grade = \"A\";\nConsole.WriteLine(grade);\n",
+  "corrected_code": "char grade = 'A';\nConsole.WriteLine(grade);\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'char'",
+  "rules": [
+    {
+      "rule_id": "CS_015.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "char"
+      },
+      "adds": {
+        "diagnosis": "CS_015"
+      }
+    },
+    {
+      "rule_id": "CS_015.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_015"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_SINGLE_QUOTES"
+      }
+    }
+  ],
+  "cause_km": "char ({required_type}) ផ្ទុកតួអក្សរតែមួយប៉ុណ្ណោះ ប៉ុន្តែសញ្ញាសម្រង់ពីរបង្កើតជា string ({found_type})។",
+  "cause_en": "A char ({required_type}) holds exactly one character, but double quotes make a string ({found_type}).",
+  "fix_km": "ប្រើសញ្ញាសម្រង់មួយសម្រាប់តួអក្សរតែមួយ៖ 'A'។",
+  "fix_en": "Use single quotes for one character: 'A'.",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

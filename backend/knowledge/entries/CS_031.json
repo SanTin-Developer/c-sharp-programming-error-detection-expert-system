@@ -1,0 +1,45 @@
+{
+  "id": "CS_031",
+  "category": "data_type",
+  "lesson": "loops",
+  "topic": "foreach",
+  "name": "foreach variable has wrong type",
+  "name_km": "ប្រភេទអថេរ foreach មិនត្រូវ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "foreach (int n in string array)",
+  "broken_code": "foreach (int n in new[] { \"a\", \"b\" }) {\n    Console.WriteLine(n);\n}\n",
+  "corrected_code": "foreach (string n in new[] { \"a\", \"b\" }) {\n    Console.WriteLine(n);\n}\n",
+  "compiler_output": "Cannot convert type 'string' to 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_031.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "FOREACH_ELEMENT_TYPE"
+      },
+      "adds": {
+        "diagnosis": "CS_031"
+      }
+    },
+    {
+      "rule_id": "CS_031.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_031"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "MATCH_ELEMENT_TYPE"
+      }
+    }
+  ],
+  "cause_km": "អារេមានអត្ថបទ string ប៉ុន្តែអថេរ foreach ត្រូវបានប្រកាសជា int។",
+  "cause_en": "The array contains strings, but the foreach variable was declared as int.",
+  "fix_km": "ប្រើ string ជាប្រភេទអថេររង្វិលជុំ ឬប្រើអារេលេខ។",
+  "fix_en": "Use string as the loop variable type, or use an array of numbers.",
+  "source": {
+    "title": "cs0030",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0030"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "CS_042",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "parameters",
+  "name": "Missing argument in method call",
+  "name_km": "ខ្វះ argument ពេលហៅ method",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Hello();",
+  "broken_code": "void Hello(string name) {\n    Console.WriteLine(name);\n}\nHello();\n",
+  "corrected_code": "void Hello(string name) {\n    Console.WriteLine(name);\n}\nHello(\"Dara\");\n",
+  "compiler_output": "There is no argument given that corresponds to the required parameter 'name' of 'Hello(string)'",
+  "rules": [
+    {
+      "rule_id": "CS_042.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "MISSING_ARGUMENT"
+      },
+      "adds": {
+        "diagnosis": "CS_042"
+      }
+    },
+    {
+      "rule_id": "CS_042.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_042"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "PASS_ARGUMENT"
+      }
+    }
+  ],
+  "cause_km": "Hello ត្រូវការ argument ប្រភេទ string ប៉ុន្តែការហៅ Hello() គឺទទេ។",
+  "cause_en": "Hello needs a string argument, but the call Hello() is empty.",
+  "fix_km": "បញ្ជូនតម្លៃពេលហៅវា៖ Hello(\"Dara\");។",
+  "fix_en": "Pass a value when calling it: Hello(\"Dara\");.",
+  "source": {
+    "title": "cs7036",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs7036"
+  }
+}

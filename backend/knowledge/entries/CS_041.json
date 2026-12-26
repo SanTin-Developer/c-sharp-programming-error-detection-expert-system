@@ -1,0 +1,45 @@
+{
+  "id": "CS_041",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "defining",
+  "name": "void method returns a value",
+  "name_km": "method void មាន return តម្លៃ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "void SayHi() { return 5; }",
+  "broken_code": "void SayHi() {\n    return 5;\n}\nSayHi();\n",
+  "corrected_code": "void SayHi() {\n    return;\n}\nSayHi();\n",
+  "compiler_output": "Since 'SayHi()' returns void, a return keyword must not be followed by an object expression",
+  "rules": [
+    {
+      "rule_id": "CS_041.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "VOID_RETURNS_VALUE"
+      },
+      "adds": {
+        "diagnosis": "CS_041"
+      }
+    },
+    {
+      "rule_id": "CS_041.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_041"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "REMOVE_RETURN_VALUE"
+      }
+    }
+  ],
+  "cause_km": "method void មិន return អ្វីទេ ដូច្នេះ return 5 មិនត្រូវបានអនុញ្ញាតទេ។",
+  "cause_en": "A void method returns nothing, so return 5 is not allowed.",
+  "fix_km": "ប្រើ return; ដោយគ្មានតម្លៃ ឬប្ដូរ method ឲ្យ return int។",
+  "fix_en": "Use return; without a value, or change the method to return int.",
+  "source": {
+    "title": "cs0127",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0127"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "conditions",
+  "number": 4,
+  "name": "Conditions",
+  "name_km": "លក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "if-else",
+      "title_en": "if and else",
+      "title_km": "if និង else",
+      "text_en": "An if statement runs its block only when the condition is true. The condition must be a bool value. Use a comparison such as age >= 18.",
+      "text_km": "ប្រយោគ if ដំណើរការប្លុករបស់វានៅពេលលក្ខខណ្ឌពិត។ លក្ខខណ្ឌត្រូវជាតម្លៃ bool។ ប្រើការប្រៀបធៀបដូចជា age >= 18។",
+      "parts": [
+        {
+          "code": "if (age >= 18)",
+          "means_en": "Runs when the age is 18 or more",
+          "means_km": "ដំណើរការនៅពេលអាយុ 18 ឬច្រើន"
+        },
+        {
+          "code": "else",
+          "means_en": "Runs when the condition is false",
+          "means_km": "ដំណើរការនៅពេលលក្ខខណ្ឌមិនពិត"
+        }
+      ],
+      "code": "int age = 20;\nif (age >= 18) {\n    Console.WriteLine(\"Adult\");\n} else {\n    Console.WriteLine(\"Minor\");\n}\n",
+      "output": "Adult\n"
+    },
+    {
+      "id": "switch",
+      "title_en": "switch statements",
+      "title_km": "switch",
+      "text_en": "A switch chooses one case that matches a value. Each case must end with break, return or throw so it does not fall into the next case.",
+      "text_km": "switch ជ្រើស case មួយដែលត្រូវនឹងតម្លៃមួយ។ case នីមួយៗត្រូវបញ្ចប់ដោយ break, return ឬ throw ដើម្បីកុំឲ្យធ្លាក់ទៅ case បន្ទាប់។",
+      "parts": [
+        {
+          "code": "switch (day)",
+          "means_en": "Chooses a branch from the value of day",
+          "means_km": "ជ្រើសសាខាពីតម្លៃ day"
+        },
+        {
+          "code": "break;",
+          "means_en": "Stops the switch",
+          "means_km": "បញ្ឈប់ switch"
+        }
+      ],
+      "code": "int day = 2;\nswitch (day) {\n    case 1:\n        Console.WriteLine(\"Mon\");\n        break;\n    default:\n        Console.WriteLine(\"Other\");\n        break;\n}\n",
+      "output": "Other\n"
+    }
+  ]
+}

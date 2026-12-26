@@ -1,0 +1,57 @@
+{
+  "id": "variables",
+  "number": 2,
+  "name": "Variables",
+  "name_km": "អថេរ",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "declaring",
+      "title_en": "Declaring variables",
+      "title_km": "ការប្រកាសអថេរ",
+      "text_en": "A variable keeps a value while the program runs. You give it a type, a name and a value. A const is a variable whose value cannot change.",
+      "text_km": "អថេររក្សាតម្លៃមួយពេលកម្មវិធីកំពុងដំណើរការ។ អ្នកផ្ដល់ប្រភេទ ឈ្មោះ និងតម្លៃឲ្យវា។ const ជាអថេរដែលតម្លៃមិនអាចប្ដូរបាន។",
+      "parts": [
+        {
+          "code": "int age = 20;",
+          "means_en": "A whole-number variable named age",
+          "means_km": "អថេរលេខគត់ឈ្មោះ age"
+        },
+        {
+          "code": "const int Max = 100;",
+          "means_en": "A constant whole number",
+          "means_km": "លេខគត់ថេរ"
+        },
+        {
+          "code": "Console.WriteLine(age + Max);",
+          "means_en": "Shows the sum",
+          "means_km": "បង្ហាញផលបូក"
+        }
+      ],
+      "code": "int age = 20;\nconst int Max = 100;\nConsole.WriteLine(age + Max);\n",
+      "output": "120\n"
+    },
+    {
+      "id": "input",
+      "title_en": "Reading typed input",
+      "title_km": "ការអានពីក្តារចុច",
+      "text_en": "Console.ReadLine() gives you text. To use it as a number, convert it first with int.Parse or double.Parse.",
+      "text_km": "Console.ReadLine() ផ្ដល់អត្ថបទមកអ្នក។ ដើម្បីប្រើវាជាលេខ ត្រូវបម្លែងជាមុនដោយ int.Parse ឬ double.Parse។",
+      "parts": [
+        {
+          "code": "int.Parse(...)",
+          "means_en": "Turns text into a whole number",
+          "means_km": "បម្លែងអត្ថបទទៅជាលេខគត់"
+        },
+        {
+          "code": "double.Parse(...)",
+          "means_en": "Turns text into a decimal number",
+          "means_km": "បម្លែងអត្ថបទទៅជាលេខទសភាគ"
+        }
+      ],
+      "code": "Console.Write(\"Age: \");\nint age = int.Parse(Console.ReadLine());\nConsole.WriteLine(age + 1);\n",
+      "output": "Age: [[20]]\n21\n"
+    }
+  ]
+}

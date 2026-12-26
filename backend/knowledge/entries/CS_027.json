@@ -1,0 +1,47 @@
+{
+  "id": "CS_027",
+  "category": "operator",
+  "lesson": "conditions",
+  "topic": "if-else",
+  "name": "! on a number",
+  "name_km": "ប្រើ ! ជាមួយលេខ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (!5) { }",
+  "broken_code": "if (!5) {\n    Console.WriteLine(\"Yes\");\n}\n",
+  "corrected_code": "if (!(5 == 0)) {\n    Console.WriteLine(\"Yes\");\n}\n",
+  "compiler_output": "Operator '!' cannot be applied to operand of type 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_027.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "!",
+        "operand_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_027"
+      }
+    },
+    {
+      "rule_id": "CS_027.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_027"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "COMPARE_FIRST"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា '{operator}' បញ្ច្រាសតម្លៃពិត/មិនពិត ប៉ុន្តែវាទទួលបាន {operand_type}។",
+  "cause_en": "The operator '{operator}' reverses a true/false value, but it received {operand_type}.",
+  "fix_km": "ប្រៀបធៀបជាមុន រួចប្រើ !៖ if (!(5 == 0))។",
+  "fix_en": "Compare first, then use !: if (!(5 == 0)).",
+  "source": {
+    "title": "cs0023",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0023"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "operators",
+  "number": 3,
+  "name": "Operators",
+  "name_km": "សញ្ញាប្រមាណវិធី",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "arithmetic",
+      "title_en": "Arithmetic operators",
+      "title_km": "សញ្ញាគណនា",
+      "text_en": "C# uses +, -, *, / and % for arithmetic. Both sides of an arithmetic operator must be numbers of a compatible type.",
+      "text_km": "C# ប្រើ +, -, *, / និង % សម្រាប់គណនា។ តម្លៃសងខាងសញ្ញាគណនាត្រូវជាលេខដែលត្រូវគ្នា។",
+      "parts": [
+        {
+          "code": "10 / 3",
+          "means_en": "Whole-number division gives 3",
+          "means_km": "ចែកលេខគត់បាន 3"
+        },
+        {
+          "code": "10 % 3",
+          "means_en": "Remainder of the division",
+          "means_km": "សំណល់នៃការចែក"
+        }
+      ],
+      "code": "int a = 10;\nint b = 3;\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);\n",
+      "output": "3\n1\n"
+    },
+    {
+      "id": "comparison_logic",
+      "title_en": "Comparisons and logic",
+      "title_km": "ការប្រៀបធៀប និងតក្កវិជ្ជា",
+      "text_en": "Comparisons such as ==, !=, < and > give true or false. Use && (and) or || (or) to join conditions.",
+      "text_km": "ការប្រៀបធៀបដូចជា ==, !=, < និង > ផ្ដល់ true ឬ false។ ប្រើ && (និង) ឬ || (ឬ) ដើម្បីភ្ជាប់លក្ខខណ្ឌ។",
+      "parts": [
+        {
+          "code": "age >= 18",
+          "means_en": "True when age is at least 18",
+          "means_km": "ពិតនៅពេល age យ៉ាងតិច 18"
+        },
+        {
+          "code": "&&",
+          "means_en": "True when both sides are true",
+          "means_km": "ពិតនៅពេលសងខាងពិតទាំងពីរ"
+        }
+      ],
+      "code": "int age = 20;\nbool adult = age >= 18 && age < 65;\nConsole.WriteLine(adult);\n",
+      "output": "True\n"
+    },
+    {
+      "id": "expressions",
+      "title_en": "Expressions and assignment",
+      "title_km": "កន្សោម និងការដាក់តម្លៃ",
+      "text_en": "An expression such as 5 + 5 calculates a value. To keep it, store it in a variable or pass it to a method like Console.WriteLine. The left side of = must be a variable.",
+      "text_km": "កន្សោមដូចជា 5 + 5 គណនាតម្លៃមួយ។ ដើម្បីរក្សាទុក ត្រូវដាក់ក្នុងអថេរ ឬបញ្ជូនទៅ method ដូចជា Console.WriteLine។ ខាងឆ្វេងនៃ = ត្រូវជាអថេរ។",
+      "parts": [
+        {
+          "code": "count = count + 1",
+          "means_en": "Uses the old value and stores the new one",
+          "means_km": "ប្រើតម្លៃចាស់ ហើយរក្សាតម្លៃថ្មី"
+        }
+      ],
+      "code": "int count = 5;\ncount = count + 1;\nConsole.WriteLine(count);\n",
+      "output": "6\n"
+    }
+  ]
+}

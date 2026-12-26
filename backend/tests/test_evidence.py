@@ -45,25 +45,13 @@ def test_diagnosed_error_does_not_ask_for_evidence(analyze):
     assert result["request"] is None
 
 
-@pytest.mark.parametrize("symptom_id, diagnosis", [
-    ("missing_semicolon", "CS_001"),
-    ("missing_closing_brace", "CS_002"),
-    ("missing_closing_parenthesis", "CS_003"),
-    ("single_quotes_for_text", "CS_004"),
-    ("wrong_capitals", "CS_005"),
-    ("undeclared_name", "CS_006"),
-    ("text_in_number", "CS_007"),
-    ("assignment_in_condition", "CS_008"),
-    ("decimal_in_whole_number", "CS_009"),
-])
-def test_student_evidence_gives_the_diagnosis(client, symptom_id, diagnosis):
-    guide = read_json(FOLDER / "questions.json")
-    symptom = next(one for one in guide["symptoms"] if one["id"] == symptom_id)
+@pytest.mark.parametrize("symptom", read_json(FOLDER / "questions.json")["symptoms"], ids=lambda s: s["id"])
+def test_student_evidence_gives_the_diagnosis(client, symptom):
     code = 'Console.PrintLine("Hi");\n'
     response = client.post("/api/analyze", json={"code": code, "evidence": symptom["evidence"]})
     assert response.status_code == 200
     [result] = response.get_json()["results"]
-    assert result["diagnosis"]["id"] == diagnosis
+    assert result["diagnosis"]["id"] == symptom["entry"]
     assert result["request"] is None
     assert result["facts"]["issue"] == symptom["evidence"]["issue"]
 

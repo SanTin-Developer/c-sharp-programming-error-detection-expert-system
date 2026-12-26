@@ -1,0 +1,45 @@
+{
+  "id": "CS_035",
+  "category": "syntax",
+  "lesson": "arrays-strings",
+  "topic": "arrays",
+  "name": "Array size does not match its values",
+  "name_km": "ទំហំអារេមិនត្រូវនឹងចំនួនតម្លៃ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "new int[2] { 1, 2, 3 }",
+  "broken_code": "int[] numbers = new int[2] { 1, 2, 3 };\nConsole.WriteLine(numbers[0]);\n",
+  "corrected_code": "int[] numbers = new int[3] { 1, 2, 3 };\nConsole.WriteLine(numbers[0]);\n",
+  "compiler_output": "An array initializer of length '2' is expected",
+  "rules": [
+    {
+      "rule_id": "CS_035.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "ARRAY_SIZE_MISMATCH"
+      },
+      "adds": {
+        "diagnosis": "CS_035"
+      }
+    },
+    {
+      "rule_id": "CS_035.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_035"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "FIX_ARRAY_SIZE"
+      }
+    }
+  ],
+  "cause_km": "new int[2] សន្យាកន្លែងសម្រាប់លេខ 2 ប៉ុន្តែវង់អង្កាញ់ផ្ដល់លេខ 3។",
+  "cause_en": "new int[2] promises room for 2 numbers, but the braces give 3 numbers.",
+  "fix_km": "ប្ដូរទំហំទៅ 3 ឬដកទំហំចេញ៖ new[] {{ 1, 2, 3 }}។",
+  "fix_en": "Change the size to 3 or remove the size: new[] {{ 1, 2, 3 }}.",
+  "source": {
+    "title": "cs0847",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0847"
+  }
+}

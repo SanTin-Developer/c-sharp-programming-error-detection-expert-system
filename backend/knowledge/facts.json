@@ -13,6 +13,10 @@
   "owner_type": "The type of what stands before the dot.",
   "found_type": "The type of the value that was given.",
   "required_type": "The type that is needed.",
+  "operator": "The operator that cannot be used with these types, such as == or &&.",
+  "left_type": "The type on the left of an operator, such as int.",
+  "right_type": "The type on the right of an operator, such as string.",
+  "operand_type": "The type an operator such as ! cannot be used on.",
   "place": "Where the value stands: variable_value, condition, return_value, method_argument or other.",
   "is_assignment": "The value is itself an assignment, such as age = 20."
 }

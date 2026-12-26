@@ -1,0 +1,47 @@
+{
+  "id": "CS_045",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "defining",
+  "name": "Method returns the wrong type",
+  "name_km": "method return ប្រភេទខុស",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int GetNumber() { return \"five\"; }",
+  "broken_code": "int GetNumber() {\n    return \"five\";\n}\nConsole.WriteLine(GetNumber());\n",
+  "corrected_code": "int GetNumber() {\n    return 5;\n}\nConsole.WriteLine(GetNumber());\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_045.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "RETURN_TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_045"
+      }
+    },
+    {
+      "rule_id": "CS_045.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_045"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "RETURN_RIGHT_TYPE"
+      }
+    }
+  ],
+  "cause_km": "GetNumber សន្យា int ({required_type}) ប៉ុន្តែវា return អត្ថបទ ({found_type})។",
+  "cause_en": "GetNumber promises an int ({required_type}), but it returns text ({found_type}).",
+  "fix_km": "return លេខ ឬប្ដូរប្រភេទ return របស់ method ទៅ string។",
+  "fix_en": "Return a number, or change the method return type to string.",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

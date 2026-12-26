@@ -1,0 +1,48 @@
+{
+  "id": "CS_018",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "comparison_logic",
+  "name": "Chained comparison",
+  "name_km": "ប្រៀបធៀបជាប់គ្នាច្រើន",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "bool ok = 5 > 3 > 1;",
+  "broken_code": "bool ok = 5 > 3 > 1;\nConsole.WriteLine(ok);\n",
+  "corrected_code": "bool ok = 5 > 3 && 3 > 1;\nConsole.WriteLine(ok);\n",
+  "compiler_output": "Operator '>' cannot be applied to operands of type 'bool' and 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_018.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": ">",
+        "left_type": "bool",
+        "right_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_018"
+      }
+    },
+    {
+      "rule_id": "CS_018.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_018"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "JOIN_COMPARISONS"
+      }
+    }
+  ],
+  "cause_km": "C# គណនា 5 > 3 ជាមុន ដែលផ្ដល់ true ({left_type}) បន្ទាប់មកព្យាយាមប្រៀបធៀបវាជាមួយ {right_type} ដោយ '{operator}'។",
+  "cause_en": "C# first calculates 5 > 3, which gives true ({left_type}), then tries to compare it with {right_type} using '{operator}'.",
+  "fix_km": "សរសេរការប្រៀបធៀបពីរ ហើយភ្ជាប់ដោយ &&៖ 5 > 3 && 3 > 1។",
+  "fix_en": "Write two comparisons and join them with &&: 5 > 3 && 3 > 1.",
+  "source": {
+    "title": "cs0019",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0019"
+  }
+}

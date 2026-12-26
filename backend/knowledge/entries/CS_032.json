@@ -1,0 +1,45 @@
+{
+  "id": "CS_032",
+  "category": "control_flow",
+  "lesson": "loops",
+  "topic": "for-while",
+  "name": "Loop variable declared again inside loop",
+  "name_km": "ប្រកាសអថេរ loop ស្ទួនក្នុង loop",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "for (int i = 0; ...) { int i = 5; }",
+  "broken_code": "for (int i = 0; i < 3; i++) {\n    int i = 5;\n    Console.WriteLine(i);\n}\n",
+  "corrected_code": "for (int i = 0; i < 3; i++) {\n    int j = 5;\n    Console.WriteLine(j);\n}\n",
+  "compiler_output": "A local or parameter named 'i' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter",
+  "rules": [
+    {
+      "rule_id": "CS_032.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "VARIABLE_SHADOWING"
+      },
+      "adds": {
+        "diagnosis": "CS_032"
+      }
+    },
+    {
+      "rule_id": "CS_032.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_032"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "RENAME_INNER_VARIABLE"
+      }
+    }
+  ],
+  "cause_km": "ការប្រកាស i ខាងក្នុងបាំងអថេរ i របស់រង្វិលជុំ ដែលកំពុងប្រើក្នុងវិសាលភាពនេះរួចហើយ។",
+  "cause_en": "The inner declaration of i hides the loop variable i, which is already used in this scope.",
+  "fix_km": "ប្រើឈ្មោះផ្សេងក្នុងរង្វិលជុំ ដូចជា int j = 5;។",
+  "fix_en": "Use another name in the loop body, such as int j = 5;.",
+  "source": {
+    "title": "cs0136",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0136"
+  }
+}

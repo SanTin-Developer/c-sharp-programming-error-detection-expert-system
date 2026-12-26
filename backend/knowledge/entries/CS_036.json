@@ -1,0 +1,45 @@
+{
+  "id": "CS_036",
+  "category": "data_type",
+  "lesson": "arrays-strings",
+  "topic": "strings",
+  "name": "Changing a character in a string",
+  "name_km": "ប្ដូរតួអក្សរក្នុងខ្សែអក្សរ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "text[0] = 'h';",
+  "broken_code": "string text = \"Hello\";\ntext[0] = 'h';\nConsole.WriteLine(text);\n",
+  "corrected_code": "string text = \"Hello\";\ntext = \"hello\";\nConsole.WriteLine(text);\n",
+  "compiler_output": "Property or indexer 'string.this[int]' cannot be assigned to -- it is read only",
+  "rules": [
+    {
+      "rule_id": "CS_036.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "READ_ONLY_INDEXER"
+      },
+      "adds": {
+        "diagnosis": "CS_036"
+      }
+    },
+    {
+      "rule_id": "CS_036.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_036"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "REPLACE_STRING"
+      }
+    }
+  ],
+  "cause_km": "ខ្សែអក្សរអានបានតែប៉ុណ្ណោះ ដូច្នេះ text[0] = 'h' មិនអាចប្ដូរតួអក្សរទីមួយបានទេ។",
+  "cause_en": "A string is read-only, so text[0] = 'h' cannot change its first character.",
+  "fix_km": "បង្កើតខ្សែអក្សរថ្មី ឬជំនួសតម្លៃទាំងមូល៖ text = \"hello\";",
+  "fix_en": "Create a new string or replace the whole value: text = \"hello\";",
+  "source": {
+    "title": "cs0200",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0200"
+  }
+}

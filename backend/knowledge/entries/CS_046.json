@@ -1,0 +1,45 @@
+{
+  "id": "CS_046",
+  "category": "method",
+  "lesson": "methods",
+  "topic": "parameters",
+  "name": "Optional parameter before required one",
+  "name_km": "parameter ស្រេចចិត្តមុន parameter ចាំបាច់",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "void Hello(string name = \"A\", int age)",
+  "broken_code": "void Hello(string name = \"A\", int age) {\n    Console.WriteLine(name);\n}\n",
+  "corrected_code": "void Hello(string name, int age = 10) {\n    Console.WriteLine(name);\n}\n",
+  "compiler_output": "Optional parameters must appear after all required parameters",
+  "rules": [
+    {
+      "rule_id": "CS_046.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPTIONAL_BEFORE_REQUIRED"
+      },
+      "adds": {
+        "diagnosis": "CS_046"
+      }
+    },
+    {
+      "rule_id": "CS_046.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_046"
+      },
+      "adds": {
+        "category": "method",
+        "advice": "PUT_REQUIRED_FIRST"
+      }
+    }
+  ],
+  "cause_km": "parameter ដែលមានតម្លៃលំនាំដើមត្រូវនៅក្រោយ parameter ដែលគ្មានតម្លៃលំនាំដើមទាំងអស់។",
+  "cause_en": "A parameter with a default value must come after all parameters without one.",
+  "fix_km": "ដាក់ parameter ចាំបាច់នៅមុន៖ void Hello(string name, int age = 10)។",
+  "fix_en": "Move the required parameter first: void Hello(string name, int age = 10).",
+  "source": {
+    "title": "cs1737",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1737"
+  }
+}

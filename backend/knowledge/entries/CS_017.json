@@ -1,0 +1,48 @@
+{
+  "id": "CS_017",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "comparison_logic",
+  "name": "&& with numbers",
+  "name_km": "ប្រើ && ជាមួយលេខ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "bool ok = 5 && 10;",
+  "broken_code": "bool ok = 5 && 10;\nConsole.WriteLine(ok);\n",
+  "corrected_code": "bool ok = 5 > 0 && 10 > 0;\nConsole.WriteLine(ok);\n",
+  "compiler_output": "Operator '&&' cannot be applied to operands of type 'int' and 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_017.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "OPERATOR_NOT_APPLICABLE",
+        "operator": "&&",
+        "left_type": "int",
+        "right_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_017"
+      }
+    },
+    {
+      "rule_id": "CS_017.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_017"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "COMPARE_NUMBERS"
+      }
+    }
+  ],
+  "cause_km": "សញ្ញា '{operator}' ភ្ជាប់តម្លៃពិត/មិនពិត ប៉ុន្តែវាទទួលបាន {left_type} និង {right_type}។",
+  "cause_en": "The operator '{operator}' joins true/false values, but it received {left_type} and {right_type}.",
+  "fix_km": "ប្រៀបធៀបលេខនីមួយៗជាមុន៖ 5 > 0 && 10 > 0។",
+  "fix_en": "Compare each number first: 5 > 0 && 10 > 0.",
+  "source": {
+    "title": "cs0019",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0019"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "CS_022",
+  "category": "control_flow",
+  "lesson": "conditions",
+  "topic": "if-else",
+  "name": "Number used as a condition",
+  "name_km": "ប្រើលេខជាលក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (5) { }",
+  "broken_code": "if (5) {\n    Console.WriteLine(\"Yes\");\n}\n",
+  "corrected_code": "if (5 > 0) {\n    Console.WriteLine(\"Yes\");\n}\n",
+  "compiler_output": "Cannot implicitly convert type 'int' to 'bool'",
+  "rules": [
+    {
+      "rule_id": "CS_022.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "NON_BOOLEAN_CONDITION",
+        "found_type": "int",
+        "required_type": "bool"
+      },
+      "adds": {
+        "diagnosis": "CS_022"
+      }
+    },
+    {
+      "rule_id": "CS_022.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_022"
+      },
+      "adds": {
+        "category": "control_flow",
+        "advice": "ADD_COMPARISON"
+      }
+    }
+  ],
+  "cause_km": "លក្ខខណ្ឌ if ត្រូវជាពិត ឬមិនពិត ({required_type}) ប៉ុន្តែតម្លៃនេះជា {found_type}។",
+  "cause_en": "An if condition must be true or false ({required_type}), but the value is {found_type}.",
+  "fix_km": "ប្រើការប្រៀបធៀបដែលផ្ដល់ពិត ឬមិនពិត៖ if (5 > 0)។",
+  "fix_en": "Use a comparison that gives true or false: if (5 > 0).",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "CS_016",
+  "category": "operator",
+  "lesson": "operators",
+  "topic": "arithmetic",
+  "name": "Division by zero",
+  "name_km": "ចែកលេខដោយសូន្យ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int total = 10 / 0;",
+  "broken_code": "int total = 10 / 0;\nConsole.WriteLine(total);\n",
+  "corrected_code": "int total = 10 / 2;\nConsole.WriteLine(total);\n",
+  "compiler_output": "Division by constant zero",
+  "rules": [
+    {
+      "rule_id": "CS_016.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "DIVISION_BY_ZERO"
+      },
+      "adds": {
+        "diagnosis": "CS_016"
+      }
+    },
+    {
+      "rule_id": "CS_016.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_016"
+      },
+      "adds": {
+        "category": "operator",
+        "advice": "CHECK_DIVISOR"
+      }
+    }
+  ],
+  "cause_km": "C# មិនអនុញ្ញាតឲ្យចែកលេខដោយ 0 ថេរទេ ដូច្នេះកម្មវិធីចងក្រងឈប់មុនពេលកម្មវិធីដំណើរការ។",
+  "cause_en": "C# does not allow dividing by the constant 0, so the compiler stops before the program runs.",
+  "fix_km": "ចែកដោយលេខដែលមិនមែន 0 ហើយពិនិត្យចែកមុននឹងចែក។",
+  "fix_en": "Divide by a number that is not zero, and check the divisor before dividing.",
+  "source": {
+    "title": "cs0020",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0020"
+  }
+}

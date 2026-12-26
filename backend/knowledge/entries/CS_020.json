@@ -1,0 +1,45 @@
+{
+  "id": "CS_020",
+  "category": "syntax",
+  "lesson": "operators",
+  "topic": "expressions",
+  "name": "Expression used as a statement",
+  "name_km": "ប្រើកន្សោមជាប្រយោគ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "5 + 5;",
+  "broken_code": "5 + 5;\nConsole.WriteLine(\"done\");\n",
+  "corrected_code": "Console.WriteLine(5 + 5);\n",
+  "compiler_output": "Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement",
+  "rules": [
+    {
+      "rule_id": "CS_020.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "INVALID_EXPRESSION_STATEMENT"
+      },
+      "adds": {
+        "diagnosis": "CS_020"
+      }
+    },
+    {
+      "rule_id": "CS_020.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_020"
+      },
+      "adds": {
+        "category": "syntax",
+        "advice": "STORE_OR_PRINT"
+      }
+    }
+  ],
+  "cause_km": "5 + 5 គណនាតម្លៃមួយ រួចបោះចោល។ C# អនុញ្ញាតតែការដាក់តម្លៃ ការហៅ method ការបូក/ដកមួយ ឬ await/new ជាប្រយោគប៉ុណ្ណោះ។",
+  "cause_en": "5 + 5 calculates a value and throws it away. C# allows only assignment, call, increment/decrement, await or new as a statement.",
+  "fix_km": "រក្សាទុក ឬបោះពុម្ពលទ្ធផល៖ int sum = 5 + 5; Console.WriteLine(sum);",
+  "fix_en": "Store or print the result: int sum = 5 + 5; Console.WriteLine(sum);",
+  "source": {
+    "title": "cs0201",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0201"
+  }
+}

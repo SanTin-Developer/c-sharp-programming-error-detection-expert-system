@@ -22,5 +22,53 @@
     "about_en": "The program asks you to type something",
     "about_km": "កម្មវិធីឲ្យអ្នកវាយបញ្ចូល",
     "code": "Console.Write(\"Name: \");\nstring name = Console.ReadLine();\nConsole.Write(\"Age: \");\nint age = int.Parse(Console.ReadLine());\nConsole.WriteLine(\"Hello \" + name + \"! Next year you will be \" + (age + 1) + \".\");\n"
+  },
+  {
+    "id": "variables_demo",
+    "name": "Variables",
+    "name_km": "អថេរ",
+    "about_en": "Declare variables and read typed input",
+    "about_km": "ប្រកាសអថេរ និងអានពីក្តារចុច",
+    "code": "int age = 20;\nconst int Max = 100;\nConsole.WriteLine(age + Max);\n"
+  },
+  {
+    "id": "operators_demo",
+    "name": "Operators",
+    "name_km": "សញ្ញាប្រមាណវិធី",
+    "about_en": "Arithmetic and comparisons",
+    "about_km": "គណនា និងប្រៀបធៀប",
+    "code": "int a = 10;\nint b = 3;\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);\nbool ok = a > 5 && b > 1;\nConsole.WriteLine(ok);\n"
+  },
+  {
+    "id": "conditions_demo",
+    "name": "Conditions",
+    "name_km": "លក្ខខណ្ឌ",
+    "about_en": "if, else and switch",
+    "about_km": "if, else និង switch",
+    "code": "int age = 20;\nif (age >= 18) {\n    Console.WriteLine(\"Adult\");\n} else {\n    Console.WriteLine(\"Minor\");\n}\n"
+  },
+  {
+    "id": "loops_demo",
+    "name": "Loops",
+    "name_km": "រង្វិលជុំ",
+    "about_en": "for, while and foreach",
+    "about_km": "for, while និង foreach",
+    "code": "for (int i = 1; i <= 3; i++) {\n    Console.WriteLine(i);\n}\nforeach (string name in new[] { \"Dara\", \"Sokha\" }) {\n    Console.WriteLine(name);\n}\n"
+  },
+  {
+    "id": "arrays_strings_demo",
+    "name": "Arrays and strings",
+    "name_km": "អារេ និងខ្សែអក្សរ",
+    "about_en": "Read arrays and strings",
+    "about_km": "អានអារេ និងខ្សែអក្សរ",
+    "code": "int[] scores = { 80, 90, 100 };\nConsole.WriteLine(scores.Length);\nstring name = \"Dara\";\nConsole.WriteLine(name.Length);\nConsole.WriteLine(name[0]);\n"
+  },
+  {
+    "id": "methods_demo",
+    "name": "Methods",
+    "name_km": "Method",
+    "about_en": "Define and call methods",
+    "about_km": "បង្កើត និងហៅ method",
+    "code": "int Add(int a, int b) {\n    return a + b;\n}\nvoid Greet(string name = \"student\") {\n    Console.WriteLine(\"Hello \" + name);\n}\nConsole.WriteLine(Add(2, 3));\nGreet();\nGreet(\"Dara\");\n"
   }
 ]

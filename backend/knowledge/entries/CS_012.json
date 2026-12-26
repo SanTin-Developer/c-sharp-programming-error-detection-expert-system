@@ -1,0 +1,47 @@
+{
+  "id": "CS_012",
+  "category": "data_type",
+  "lesson": "variables",
+  "topic": "input",
+  "name": "Console input used as a decimal number",
+  "name_km": "អានពី Console ដាក់ក្នុងលេខទសភាគ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "double score = Console.ReadLine();",
+  "broken_code": "double score = Console.ReadLine();\nConsole.WriteLine(score);\n",
+  "corrected_code": "double score = double.Parse(Console.ReadLine());\nConsole.WriteLine(score);\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'double'",
+  "rules": [
+    {
+      "rule_id": "CS_012.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "double"
+      },
+      "adds": {
+        "diagnosis": "CS_012"
+      }
+    },
+    {
+      "rule_id": "CS_012.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_012"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "PARSE_DOUBLE"
+      }
+    }
+  ],
+  "cause_km": "Console.ReadLine() ផ្ដល់អត្ថបទ ({found_type}) ប៉ុន្តែអថេរត្រូវការលេខ ({required_type})។",
+  "cause_en": "Console.ReadLine() returns text ({found_type}), but the variable needs a number ({required_type}).",
+  "fix_km": "បម្លែងអត្ថបទដោយ double.Parse(Console.ReadLine())។",
+  "fix_en": "Convert the text with double.Parse(Console.ReadLine()).",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

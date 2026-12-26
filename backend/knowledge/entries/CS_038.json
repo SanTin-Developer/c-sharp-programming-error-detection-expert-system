@@ -1,0 +1,47 @@
+{
+  "id": "CS_038",
+  "category": "data_type",
+  "lesson": "arrays-strings",
+  "topic": "arrays",
+  "name": "Array index written as text",
+  "name_km": "សន្ទស្សន៍អារេសរសេរជាអត្ថបទ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "numbers[\"0\"]",
+  "broken_code": "int[] numbers = { 1, 2 };\nConsole.WriteLine(numbers[\"0\"]);\n",
+  "corrected_code": "int[] numbers = { 1, 2 };\nConsole.WriteLine(numbers[0]);\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_038.1",
+      "priority": 90,
+      "conditions": {
+        "issue": "ARGUMENT_TYPE_MISMATCH",
+        "found_type": "string",
+        "required_type": "int"
+      },
+      "adds": {
+        "diagnosis": "CS_038"
+      }
+    },
+    {
+      "rule_id": "CS_038.2",
+      "priority": 80,
+      "conditions": {
+        "diagnosis": "CS_038"
+      },
+      "adds": {
+        "category": "data_type",
+        "advice": "USE_NUMBER_INDEX"
+      }
+    }
+  ],
+  "cause_km": "សន្ទស្សន៍អារេត្រូវជាលេខគត់ ({required_type}) ប៉ុន្តែ \"0\" ជាអត្ថបទ ({found_type})។",
+  "cause_en": "An array index must be a whole number ({required_type}), but \"0\" is text ({found_type}).",
+  "fix_km": "ដកសញ្ញាសម្រង់ចេញពីសន្ទស្សន៍៖ numbers[0]។",
+  "fix_en": "Remove the quotes from the index: numbers[0].",
+  "source": {
+    "title": "cs0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

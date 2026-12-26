@@ -1,0 +1,63 @@
+{
+  "id": "loops",
+  "number": 5,
+  "name": "Loops",
+  "name_km": "រង្វិលជុំ",
+  "status": "draft",
+  "reviewer": null,
+  "topics": [
+    {
+      "id": "for-while",
+      "title_en": "for and while loops",
+      "title_km": "រង្វិលជុំ for និង while",
+      "text_en": "A loop repeats the same code. for is useful when you know how many times; while repeats while its condition is true.",
+      "text_km": "រង្វិលជុំធ្វើកូដដដែលម្ដងហើយម្ដងទៀត។ for ល្អនៅពេលដឹងចំនួនដង រីឯ while ធ្វើម្តងទៀតដរាបណាលក្ខខណ្ឌពិត។",
+      "parts": [
+        {
+          "code": "for (int i = 1; i <= 3; i++)",
+          "means_en": "Starts at 1 and stops after 3",
+          "means_km": "ចាប់ផ្ដើមពី 1 ហើយឈប់បន្ទាប់ពី 3"
+        },
+        {
+          "code": "while (n > 0)",
+          "means_en": "Repeats while n is positive",
+          "means_km": "ធ្វើម្តងទៀតដរាបណា n វិជ្ជមាន"
+        }
+      ],
+      "code": "for (int i = 1; i <= 3; i++) {\n    Console.WriteLine(i);\n}\nint n = 3;\nwhile (n > 0) {\n    n--;\n}\n",
+      "output": "1\n2\n3\n"
+    },
+    {
+      "id": "foreach",
+      "title_en": "foreach loops",
+      "title_km": "រង្វិលជុំ foreach",
+      "text_en": "foreach visits every item in an array or collection. The loop variable is read-only and its type must match the items.",
+      "text_km": "foreach ទៅមើលធាតុនីមួយៗក្នុងអារេ ឬបណ្ដុំ។ អថេររង្វិលជុំអានបានតែប៉ុណ្ណោះ ហើយប្រភេទរបស់វាត្រូវត្រូវនឹងធាតុ។",
+      "parts": [
+        {
+          "code": "foreach (string name in names)",
+          "means_en": "Takes each name from the array",
+          "means_km": "យកឈ្មោះនីមួយៗពីអារេ"
+        }
+      ],
+      "code": "string[] names = { \"Dara\", \"Sokha\" };\nforeach (string name in names) {\n    Console.WriteLine(name);\n}\n",
+      "output": "Dara\nSokha\n"
+    },
+    {
+      "id": "jumps",
+      "title_en": "break, continue and goto",
+      "title_km": "break, continue និង goto",
+      "text_en": "break leaves a loop, continue skips to the next round, and goto jumps to a label. break and continue must be inside a loop or switch.",
+      "text_km": "break ចាកចេញពីរង្វិលជុំ continue រំលងទៅជុំបន្ទាប់ ហើយ goto លោតទៅ label។ break និង continue ត្រូវនៅក្នុងរង្វិលជុំ ឬ switch។",
+      "parts": [
+        {
+          "code": "break;",
+          "means_en": "Leaves the loop now",
+          "means_km": "ចាកចេញពីរង្វិលជុំភ្លាម"
+        }
+      ],
+      "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        break;\n    }\n    Console.WriteLine(i);\n}\n",
+      "output": "1\n2\n"
+    }
+  ]
+}
