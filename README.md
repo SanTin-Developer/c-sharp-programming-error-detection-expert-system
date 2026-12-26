@@ -42,6 +42,43 @@ On Windows, use `.venv\Scripts\` instead of `.venv/bin/`.
 
 Open the address that Vite prints, usually http://localhost:5173.
 
+## Deploy (Render backend + Vercel frontend)
+
+### 1. Backend on Render
+
+The backend runs the Python 3.13 Flask app and the .NET 10 Roslyn analyzer, so it uses
+`backend/Dockerfile` (the image installs both and builds the analyzer in advance).
+
+1. On [Render](https://render.com), choose **New → Web Service** and connect this GitHub repository.
+2. Set **Runtime** to Docker, **Root Directory** to `backend` and **Dockerfile Path** to `./Dockerfile`.
+3. Set the **Health Check Path** to `/api/health`.
+4. Add environment variables:
+   - `CORS_ORIGINS` = your Vercel address, for example `https://your-app.vercel.app`
+     (comma-separated if you also use preview or custom domains).
+   - `ALLOW_DRAFT` = `true` while the starter rules are still draft; set it to `false` once every
+     entry and rule is approved.
+   - Optional history persistence: on a paid instance with a disk mounted at `/var/data`, set
+     `DATABASE` = `/var/data/pedes.sqlite3`. Without a disk, saved history is lost when Render
+     redeploys or restarts the free service.
+   - A custom backend domain also needs to be in `TRUSTED_HOSTS` (comma-separated). Render's own
+     `.onrender.com` hostname is added automatically from `RENDER_EXTERNAL_HOSTNAME`.
+5. Choose the free plan if you like, then **Create Web Service**. The first page load on a free
+   instance may be slow while the service wakes up. Copy its address, for example
+   `https://csharp-error-expert-api.onrender.com`, and check `/api/health`.
+
+### 2. Frontend on Vercel
+
+1. On [Vercel](https://vercel.com), choose **Add New → Project** and import this repository.
+2. Set **Root Directory** to `frontend`; Vercel reads `frontend/vercel.json` and uses Vite with
+   output directory `dist`.
+3. Add the environment variable `VITE_API_URL` = the Render backend address (no `/api` at the end),
+   for example `https://csharp-error-expert-api.onrender.com`.
+4. Click **Deploy**. The PDF in `frontend/public/` is served by Vercel with the rest of the site.
+5. Copy the production Vercel address into the backend's `CORS_ORIGINS` on Render (step 1.4) and
+   redeploy the backend if you created it before Vercel finished.
+
+For local development leave `VITE_API_URL` unset: Vite proxies `/api` to `http://127.0.0.1:5001`.
+
 ## Test
 
     cd backend && .venv/bin/python -m pytest

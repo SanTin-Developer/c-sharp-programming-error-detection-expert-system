@@ -20,6 +20,8 @@ def create_app(config=None):
         MAX_CONTENT_LENGTH=256 * 1024,
         # The backend is for this computer only, so other websites must not reach it through a fake host name.
         TRUSTED_HOSTS=["localhost", "127.0.0.1"],
+        # Frontend addresses allowed to call the API from a browser (e.g. the Vercel site).
+        CORS_ORIGINS=[],
     )
     app.config.update(config or {})
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
@@ -33,6 +35,17 @@ def create_app(config=None):
     @app.errorhandler(RequestEntityTooLarge)
     def body_too_large(_error):
         return fail(413, "too_long")
+
+    @app.after_request
+    def allow_cors(response):
+        origin = request.headers.get("Origin")
+        allowed = app.config.get("CORS_ORIGINS") or []
+        if origin and ("*" in allowed or origin in allowed):
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Vary"] = "Origin"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+            response.headers["Access-Control-Allow-Methods"] = "GET, POST, PATCH, DELETE, OPTIONS"
+        return response
 
     def evidence_in_request():
         """Facts the student confirmed in the app, or None when the body has unusable evidence."""

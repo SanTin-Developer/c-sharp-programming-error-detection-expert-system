@@ -85,6 +85,28 @@ def test_old_history_gets_english(client):
     assert {field: diagnosis[field] for field in english} == english
 
 
+def test_cors_allows_only_configured_origins(tmp_path):
+    app = create_app({
+        "DATABASE": str(tmp_path / "cors.sqlite3"),
+        "CORS_ORIGINS": ["https://example.vercel.app"],
+    })
+    client = app.test_client()
+    allowed = {"Origin": "https://example.vercel.app"}
+    response = client.get("/api/health", headers=allowed)
+    assert response.headers.get("Access-Control-Allow-Origin") == "https://example.vercel.app"
+    preflight = client.options("/api/analyze", headers={
+        **allowed,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "Content-Type",
+    })
+    assert preflight.status_code in (200, 204)
+    assert preflight.headers.get("Access-Control-Allow-Origin") == "https://example.vercel.app"
+    assert "POST" in preflight.headers.get("Access-Control-Allow-Methods", "")
+    assert "Content-Type" in preflight.headers.get("Access-Control-Allow-Headers", "")
+    blocked = client.get("/api/health", headers={"Origin": "https://other.example"})
+    assert "Access-Control-Allow-Origin" not in blocked.headers
+
+
 def test_saved_code_can_be_named(client):
     code = "class A { }"
     saved = client.post("/api/history", json={"code": code, "name": "  លំហាត់ loop "}).get_json()
