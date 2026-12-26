@@ -1,0 +1,36 @@
+{
+  "id": "CS_004",
+  "category": "data_type",
+  "lesson": "basics",
+  "topic": "printing",
+  "name": "Text in single quotes",
+  "name_km": "អត្ថបទក្នុងសញ្ញាផ្អៀងតែមួយ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "string greeting = 'Hello';",
+  "broken_code": "string greeting = 'Hello';\nConsole.WriteLine(greeting);\n",
+  "corrected_code": "string greeting = \"Hello\";\nConsole.WriteLine(greeting);\n",
+  "compiler_output": "Too many characters in character literal",
+  "rules": [
+    {
+      "rule_id": "CS_004.1",
+      "priority": 90,
+      "conditions": { "issue": "SINGLE_QUOTES_FOR_TEXT" },
+      "adds": { "diagnosis": "CS_004" }
+    },
+    {
+      "rule_id": "CS_004.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_004" },
+      "adds": { "category": "data_type", "advice": "USE_DOUBLE_QUOTES" }
+    }
+  ],
+  "cause_km": "អ្នកបានសរសេរ {written} ក្នុងសញ្ញាផ្អៀងតែមួយ។ ក្នុង C# សញ្ញា ' ' រក្សាតែអក្សរមួយប៉ុណ្ណោះ ដូចជា 'A'។ អត្ថបទដែលមានអក្សរច្រើនជាងមួយត្រូវការសញ្ញាផ្អៀងពីរ។",
+  "cause_en": "You wrote {written} in single quotes. In C#, single quotes ' ' hold exactly one character, such as 'A'. Text with more than one character needs double quotes.",
+  "fix_km": "ប្រើសញ្ញាផ្អៀងពីរជុំវិញអត្ថបទ៖ \"Hello\"។ ទុកសញ្ញាផ្អៀងតែមួយសម្រាប់តែអក្សរមួយ ដូចជា 'A'។",
+  "fix_en": "Use double quotes around text: \"Hello\". Keep single quotes only for one character, such as 'A'.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS1012",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1012"
+  }
+}

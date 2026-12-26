@@ -8,31 +8,39 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 8px;
   min-height: var(--control);
-  padding: 0 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--raised);
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 button:hover:not(:disabled) {
   border-color: var(--edge);
   background: var(--active);
 }
 button:disabled {
-  opacity: 0.5;
-  cursor: default;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .primary,
 .primary:hover:not(:disabled) {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--ground);
-  font-weight: 600;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #11131f;
+  font-weight: 700;
 }
 .primary:hover:not(:disabled) {
-  background: var(--soft);
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
 }
 .quiet,
 .link {
@@ -42,14 +50,18 @@ button:disabled {
 }
 .quiet:hover:not(:disabled) {
   border-color: transparent;
+  background: var(--active);
   color: var(--text);
 }
 .link,
 .link:hover:not(:disabled) {
   min-height: 0;
-  padding: 0.2rem 0;
+  padding: 2px 0;
   border: 0;
   background: none;
+}
+.link:hover:not(:disabled) {
+  color: var(--accent-hover);
 }
 .icon-only {
   width: var(--control);
@@ -58,7 +70,7 @@ button:disabled {
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 8px;
 }
 .buttons.end {
   justify-content: flex-end;
@@ -66,10 +78,11 @@ button:disabled {
 input {
   width: 100%;
   height: var(--control);
-  padding: 0 0.8rem;
-  border: 1px solid var(--edge);
-  border-radius: 9px;
-  background: var(--ground);
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
 }
 input::placeholder {
   color: var(--muted);
@@ -79,9 +92,9 @@ input:placeholder-shown {
   text-overflow: ellipsis;
 }
 input:focus {
-  border-color: var(--blue);
-  outline: 1px solid var(--blue);
-  outline-offset: 0;
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
 }
 .search {
   position: relative;
@@ -90,12 +103,12 @@ input:focus {
 }
 .search > .icon {
   position: absolute;
-  left: 0.75rem;
+  left: 12px;
   color: var(--muted);
   pointer-events: none;
 }
 .search input {
-  padding: 0 var(--control) 0 2.4rem;
+  padding: 0 var(--control) 0 38px;
 }
 .search button {
   position: absolute;
@@ -120,24 +133,24 @@ input:focus {
   color: var(--muted);
 }
 .dropdown > button[aria-expanded='true'] {
-  border-color: var(--edge);
+  border-color: var(--accent-border);
   background: var(--active);
 }
 .dropdown ul {
   position: absolute;
   z-index: 20;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   width: max-content;
   min-width: 100%;
   max-width: min(340px, calc(100vw - 24px));
   max-height: 60vh;
   overflow: auto;
-  padding: 5px;
+  padding: 6px;
   border: 1px solid var(--edge);
   border-radius: 12px;
   outline: none;
-  background: var(--raised);
-  box-shadow: 0 12px 32px #000a;
+  background: var(--panel-2);
+  box-shadow: 0 16px 40px rgba(4, 8, 20, 0.55);
   animation: appear 0.12s ease-out;
 }
 .dropdown ul.right {
@@ -147,73 +160,78 @@ input:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2rem;
+  gap: 16px;
   min-height: var(--control);
-  padding: 0.35rem 0.7rem;
+  padding: 6px 10px;
   border-radius: 8px;
   cursor: pointer;
 }
 .dropdown li.active {
-  background: var(--edge);
+  background: var(--active);
 }
 .dropdown li small {
   display: block;
   color: var(--soft);
 }
 dialog {
-  width: min(400px, calc(100vw - 32px));
+  width: min(420px, calc(100vw - 32px));
   padding: 0;
   border: 1px solid var(--edge);
-  border-radius: 14px;
-  background: var(--raised);
+  border-radius: var(--radius);
+  background: var(--panel-2);
   color: inherit;
-  box-shadow: 0 24px 64px #000c;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
   animation: appear 0.15s ease-out;
 }
 dialog::backdrop {
-  background: #000a;
+  background: rgba(8, 11, 22, 0.72);
 }
 dialog form {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  padding: 1.3rem;
+  gap: 16px;
+  padding: 24px;
 }
 dialog label {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 6px;
 }
 .toasts {
   position: fixed;
   z-index: 30;
-  left: 1.2rem;
-  bottom: 3.4rem;
+  left: 24px;
+  bottom: 24px;
 }
 .toast {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--edge);
-  border-radius: 11px;
-  background: var(--raised);
-  box-shadow: 0 12px 32px #000a;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background: var(--panel-2);
+  box-shadow: 0 16px 40px rgba(4, 8, 20, 0.55);
   animation: appear 0.2s ease-out;
 }
 .toast .icon {
-  color: var(--blue);
+  color: var(--success);
 }
 .toast .link {
-  color: var(--blue);
+  color: var(--accent-hover);
   font-weight: 600;
   text-decoration: underline;
 }
 .toast.error {
-  color: var(--orange);
+  border-color: var(--error-border);
+  color: var(--error);
 }
 [aria-expanded='true'] > .icon:last-child {
   transform: rotate(180deg);
+}
+.icon-only .icon {
+  width: 18px;
+  height: 18px;
 }
 
 @media (max-width: 900px) {
@@ -221,7 +239,8 @@ dialog label {
     font-size: 16px; /* Smaller text makes iPhones zoom in. */
   }
   .toasts {
-    left: 1rem;
-    bottom: 6.5rem;
+    left: 16px;
+    bottom: 16px;
+    right: 16px;
   }
 }

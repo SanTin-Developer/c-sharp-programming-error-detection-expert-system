@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Reasoning } from '@/features/problems';
 import CodeEditor from '@/shared/editor/CodeEditor.jsx';
 import { changedLines } from '@/shared/editor/changedLines.js';
-import { lessonName, localText } from '@/shared/i18n';
+import { lessonName, localCompilerMessage, localText } from '@/shared/i18n';
 import ErrorNotice from '@/shared/ui/ErrorNotice.jsx';
 import Icon from '@/shared/ui/Icon.jsx';
 import LearnLink from '@/shared/ui/LearnLink.jsx';
@@ -97,10 +97,10 @@ export default function Mistake({ entry, lesson, type, ...steps }) {
           changedLines={lines}
         />
         <p className="muted with-icon">
-          <Icon name={entry.javac_output ? 'terminal' : 'silent'} />
-          {entry.javac_output
-            ? t('lessons.javacSays', { message: entry.javac_output })
-            : t('lessons.javacAccepts')}
+          <Icon name={entry.compiler_output ? 'terminal' : 'silent'} />
+          {entry.compiler_output
+            ? t('lessons.compilerSays', { message: localCompilerMessage(entry.compiler_output) })
+            : t('lessons.compilerAccepts')}
         </p>
       </div>
       <LearnLink topic={entry.topic} />

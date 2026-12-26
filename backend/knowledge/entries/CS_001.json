@@ -1,0 +1,36 @@
+{
+  "id": "CS_001",
+  "category": "syntax",
+  "lesson": "basics",
+  "topic": "statements",
+  "name": "Missing semicolon",
+  "name_km": "ខ្វះសញ្ញា ;",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Console.WriteLine(age)",
+  "broken_code": "int age = 20;\nConsole.WriteLine(age)\n",
+  "corrected_code": "int age = 20;\nConsole.WriteLine(age);\n",
+  "compiler_output": "; expected",
+  "rules": [
+    {
+      "rule_id": "CS_001.1",
+      "priority": 90,
+      "conditions": { "issue": "STATEMENT_NOT_ENDED" },
+      "adds": { "diagnosis": "CS_001" }
+    },
+    {
+      "rule_id": "CS_001.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_001" },
+      "adds": { "category": "syntax", "advice": "ADD_SEMICOLON" }
+    }
+  ],
+  "cause_km": "statement នៅបន្ទាត់ទី {line} ខ្វះសញ្ញា ; នៅខាងចុង។ ក្នុង C# សញ្ញា ; ប្រាប់អ្នកចងក្រងថា statement នោះចប់នៅត្រង់ណា។",
+  "cause_en": "The statement on line {line} has no ; at the end. In C#, a ; tells the compiler where the statement ends.",
+  "fix_km": "បន្ថែមសញ្ញា ; នៅចុង statement។",
+  "fix_en": "Add a ; at the end of the statement.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS1002",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1002"
+  }
+}

@@ -9,14 +9,15 @@ import {
   startCompletion,
 } from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { java } from '@codemirror/lang-java';
 import {
   bracketMatching,
   HighlightStyle,
   indentOnInput,
   indentUnit,
+  StreamLanguage,
   syntaxHighlighting,
 } from '@codemirror/language';
+import { csharp } from '@codemirror/legacy-modes/mode/clike';
 import { EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
 import {
   EditorView,
@@ -32,15 +33,33 @@ import { suggestions } from './suggestions.js';
 const colors = HighlightStyle.define([
   {
     tag: [tags.keyword, tags.modifier, tags.bool, tags.null],
-    color: 'var(--purple)',
+    color: 'var(--code-keyword)',
   },
   {
     tag: [tags.typeName, tags.className, tags.standard(tags.typeName)],
-    color: 'var(--blue)',
+    color: 'var(--code-type)',
   },
-  { tag: [tags.string, tags.character], color: 'var(--yellow)' },
-  { tag: tags.comment, color: 'var(--muted)', fontStyle: 'italic' },
+  { tag: [tags.string, tags.character], color: 'var(--code-string)' },
+  { tag: tags.number, color: 'var(--code-number)' },
+  { tag: tags.comment, color: 'var(--code-comment)', fontStyle: 'italic' },
 ]);
+
+// The names the C# stream tokenizer returns, mapped to the same colours as the other code.
+const csharpTokens = {
+  keyword: tags.keyword,
+  type: tags.typeName,
+  builtin: tags.standard(tags.typeName),
+  atom: [tags.bool, tags.null],
+  variable: tags.variableName,
+  number: tags.number,
+  string: tags.string,
+  comment: tags.comment,
+  meta: tags.meta,
+  def: tags.definition(tags.typeName),
+  operator: tags.operator,
+  punctuation: tags.punctuation,
+};
+const csharpLanguage = StreamLanguage.define(csharp, { tokenTable: csharpTokens });
 
 /** Set while the student is choosing from the suggestions, and not only typing while they are shown. */
 const choose = StateEffect.define();
@@ -72,11 +91,11 @@ const suggestionKeys = [
   { key: 'Escape', run: closeCompletion },
 ];
 
-/** What every Java editor here has. `handlers` is a ref to the current event handlers. */
+/** What every C# editor here has. `handlers` is a ref to the current event handlers. */
 export const reading = (handlers) => [
   lineNumbers(),
   EditorView.lineWrapping, // Keeps the badge at the end of a long line in view.
-  java(),
+  csharpLanguage,
   EditorView.theme({}, { dark: true }),
   syntaxHighlighting(colors),
   markField,

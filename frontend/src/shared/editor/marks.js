@@ -51,11 +51,12 @@ function decorate(doc, marks, changedLines) {
   const ranges = changedLines.map((line) =>
     Decoration.line({ class: 'changed' }).range(doc.line(line).from)
   );
+  const errorLines = new Map(); // line start -> is it the chosen mistake?
   marks.forEach((mark, index) => {
     const start = Math.min(mark.start, doc.length);
     const end = Math.min(mark.end, doc.length);
     const line = doc.lineAt(start);
-    if (mark.selected) ranges.push(Decoration.line({ class: 'current' }).range(line.from));
+    errorLines.set(line.from, Boolean(errorLines.get(line.from) || mark.selected));
     ranges.push(
       end > start
         ? Decoration.mark({
@@ -66,6 +67,11 @@ function decorate(doc, marks, changedLines) {
       Decoration.widget({ widget: new Badge(mark, index), side: 2 }).range(line.to)
     );
   });
+  for (const [from, selected] of errorLines) {
+    ranges.push(
+      Decoration.line({ class: selected ? 'error-line current' : 'error-line' }).range(from)
+    );
+  }
   return Decoration.set(ranges, true);
 }
 

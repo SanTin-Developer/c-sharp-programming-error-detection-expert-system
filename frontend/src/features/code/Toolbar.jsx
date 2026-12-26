@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import Icon from '@/shared/ui/Icon.jsx';
 
-/** The file name and the buttons above the code. `examples` and `runButton` are elements. */
-export default function Toolbar({ isSaved, isEmpty, onNew, onSave, examples, runButton }) {
+/** The file name and the buttons above the code. `examples` is an element. */
+export default function Toolbar({ isSaved, isEmpty, checking, onAnalyze, onSave, examples }) {
   const { t } = useTranslation();
-  const saveLabel = isSaved ? t('editor.saved') : t('editor.save');
   return (
     <div className="toolbar">
-      <h1 className="file">
-        Main.java
+      <div className="file">
+        <span className="file-icon" aria-hidden="true">
+          <Icon name="code" />
+        </span>
+        <span className="file-name">Program.cs</span>
         {!isSaved && (
           <span
             className="unsaved"
@@ -17,18 +19,26 @@ export default function Toolbar({ isSaved, isEmpty, onNew, onSave, examples, run
             title={t('editor.unsaved')}
           />
         )}
-      </h1>
-      <div className="buttons">
+      </div>
+      <div className="toolbar-actions">
         {examples}
-        <button aria-label={t('editor.new')} onClick={onNew}>
-          <Icon name="new" />
-          <span className="text">{t('editor.new')}</span>
-        </button>
-        <button aria-label={saveLabel} onClick={onSave} disabled={isEmpty || isSaved}>
+        <button type="button" onClick={onSave} disabled={isEmpty || isSaved}>
           <Icon name={isSaved ? 'check' : 'save'} />
-          <span className="text">{saveLabel}</span>
+          <span>{t('editor.save')}</span>
         </button>
-        {runButton}
+        <button
+          type="button"
+          className="primary analyze-button"
+          onClick={onAnalyze}
+          disabled={isEmpty}
+          aria-busy={checking}>
+          {checking ? (
+            <span className="spinner small" aria-hidden="true" />
+          ) : (
+            <Icon name="analyze" />
+          )}
+          <span>{t('editor.analyze')}</span>
+        </button>
       </div>
     </div>
   );

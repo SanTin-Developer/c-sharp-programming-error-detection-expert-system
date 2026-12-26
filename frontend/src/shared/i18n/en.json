@@ -1,15 +1,21 @@
 {
   "menu": "Menu",
   "language": "Language",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
   "nav": {
-    "analyze": "Code",
+    "analyze": "Analyze",
     "lessons": "Lessons",
+    "book": "C# Lesson",
     "history": "History"
   },
   "loading": "Loading…",
   "draft": "Draft",
   "noRule": "A mistake with no rule yet",
-  "javaCode": "Java code",
+  "csharpCode": "C# code",
   "line": "Line {{line}}",
   "lesson": "Lesson {{number}}: {{name}}",
   "learn": "Learn about this",
@@ -19,13 +25,14 @@
   },
   "errors": {
     "unreachable": "Cannot connect to Flask. Check that the backend is running.",
-    "empty_code": "Write some Java code first.",
+    "empty_code": "Write some C# code first.",
     "too_long": "The code is too long. The limit is 20,000 characters.",
-    "analysis_failed": "The code could not be checked. Try again, or check that Java is installed.",
+    "analysis_failed": "The code could not be checked. Try again, or check that the .NET SDK is installed.",
     "run_gone": "This program is no longer running. Press Run again.",
     "no_text": "Type something first.",
     "not_found": "This analysis is no longer in the history.",
-    "bad_name": "The name is too long. The limit is 60 characters."
+    "bad_name": "The name is too long. The limit is 60 characters.",
+    "bad_evidence": "The extra evidence could not be used. Please try again."
   },
   "editor": {
     "unsaved": "Not saved",
@@ -35,7 +42,7 @@
     "saved": "Saved",
     "stop": "Stop",
     "run": "Run",
-    "hint": "Write or paste Java code here",
+    "hint": "Write or paste C# code here",
     "side": "Output and mistakes",
     "views": "Panels",
     "output": "Output",
@@ -52,86 +59,91 @@
     "larger": "Larger text",
     "code": "Code",
     "suggest": "Suggestions",
-    "suggestHelp": "Show code suggestions here. Press Tab to use one."
+    "suggestHelp": "Show code suggestions here. Press Tab to use one.",
+    "analyze": "Analyze Code"
   },
   "suggestions": {
-    "print": "print text",
-    "main": "where the program starts",
+    "print": "show text",
     "loop": "loop",
     "condition": "condition",
     "input": "read typed input",
     "members": {
-      "String": {
-        "length": "how many characters",
-        "charAt": "one character",
-        "equals": "is it the same text?",
-        "equalsIgnoreCase": "same, ignoring capitals?",
-        "isEmpty": "has it no text?",
-        "contains": "is this inside it?",
-        "indexOf": "where this starts",
-        "substring": "a part of the text",
-        "toUpperCase": "in capital letters",
-        "toLowerCase": "in small letters",
-        "trim": "without outer spaces",
-        "replace": "swap some text",
-        "split": "cut into an array"
-      },
-      "static String": {
-        "valueOf": "turn into text",
-        "format": "fill in a pattern"
+      "string": {
+        "Length": "how many characters",
+        "Trim": "without outer spaces",
+        "ToUpper": "in capital letters",
+        "ToLower": "in small letters",
+        "Substring": "a part of the text",
+        "Contains": "is this inside it?",
+        "StartsWith": "does it start with this?",
+        "EndsWith": "does it end with this?",
+        "IndexOf": "where this starts",
+        "Replace": "swap some text",
+        "Split": "cut into an array",
+        "ToCharArray": "the characters as an array",
+        "Equals": "is it the same text?"
       },
       "array": {
-        "length": "how many items"
+        "Length": "how many items"
       },
-      "Scanner": {
-        "nextInt": "read a whole number",
-        "nextDouble": "read a decimal number",
-        "nextLine": "read a line of text",
-        "next": "read one word",
-        "nextBoolean": "read true or false",
-        "hasNextInt": "is a whole number next?",
-        "close": "stop reading"
+      "Console": {
+        "WriteLine": "show, then a new line",
+        "Write": "show on the same line",
+        "ReadLine": "read a line of text",
+        "Read": "read one character",
+        "Clear": "clear the console"
       },
-      "ArrayList": {
-        "add": "put an item at the end",
-        "get": "take one item",
-        "set": "change one item",
-        "remove": "delete one item",
-        "size": "how many items",
-        "contains": "is this item in it?",
-        "isEmpty": "has it no items?",
-        "clear": "delete all items"
-      },
-      "PrintStream": {
-        "println": "show, then a new line",
-        "print": "show on the same line",
-        "printf": "show with a pattern"
-      },
-      "static System": {
-        "out": "the output",
-        "in": "what is typed"
-      },
-      "static Math": {
-        "max": "the larger number",
-        "min": "the smaller number",
-        "abs": "without the minus sign",
-        "pow": "power",
-        "sqrt": "square root",
-        "round": "nearest whole number",
-        "random": "from 0 up to 1",
+      "Math": {
+        "Max": "the larger number",
+        "Min": "the smaller number",
+        "Abs": "without the minus sign",
+        "Pow": "power",
+        "Sqrt": "square root",
+        "Round": "nearest whole number",
+        "Floor": "round down",
+        "Ceiling": "round up",
+        "Random": "from 0 up to 1",
         "PI": "3.14159…"
       },
-      "static Integer": {
-        "parseInt": "text to a whole number",
-        "MAX_VALUE": "the largest int",
-        "MIN_VALUE": "the smallest int"
+      "int": {
+        "Parse": "text to a whole number",
+        "MaxValue": "the largest int",
+        "MinValue": "the smallest int"
       },
-      "static Double": {
-        "parseDouble": "text to a decimal number"
+      "double": {
+        "Parse": "text to a decimal number",
+        "MaxValue": "the largest double",
+        "MinValue": "the smallest double"
       },
-      "static Arrays": {
-        "toString": "the items as text",
-        "sort": "put in order"
+      "char": {
+        "IsDigit": "is it a digit?",
+        "IsLetter": "is it a letter?",
+        "ToUpper": "in a capital letter",
+        "ToLower": "in a small letter"
+      },
+      "List": {
+        "Add": "put an item at the end",
+        "AddRange": "put several items at the end",
+        "Remove": "delete one item",
+        "RemoveAt": "delete the item at an index",
+        "Clear": "delete all items",
+        "Contains": "is this item in it?",
+        "IndexOf": "where the item is",
+        "Insert": "put an item at an index",
+        "Sort": "put in order",
+        "ToArray": "turn into an array",
+        "Count": "how many items"
+      },
+      "Random": {
+        "Next": "a random whole number",
+        "NextDouble": "a random number from 0 up to 1"
+      },
+      "DateTime": {
+        "Now": "the current date and time",
+        "Today": "today's date",
+        "Year": "the year",
+        "Month": "the month",
+        "Day": "the day"
       }
     }
   },
@@ -139,9 +151,9 @@
     "label": "Program output",
     "starting": "Starting…",
     "notRun": "There is no output, because the program did not run.",
-    "mistakes": "Java cannot run this code because it has mistakes. Fix them, then press Run again.",
+    "mistakes": "C# cannot run this code because it has mistakes. Fix them, then press Run again.",
     "seeMistakes": "See the mistakes",
-    "noMain": "This code has no main method, so Java does not know where to start. Press New to see a template.",
+    "noMain": "This code has no statements to run, so C# does not know where to start. Press New to see a template.",
     "goToLine": "Go to line {{line}}",
     "explain_one": "{{count}} mistake found · See why",
     "explain_other": "{{count}} mistakes found · See why",
@@ -152,12 +164,13 @@
     "crashedAt": "The program stopped early because of an error on line {{line}} while it was running.",
     "exitCode": "The program ended with code {{code}}.",
     "success": "The program finished successfully.",
+    "silent": "The program finished without showing anything.",
     "input": "Type an answer for the program",
     "send": "Send",
     "steps": {
       "write": {
         "title": "Write",
-        "text": "Write Java code in the editor, or open an example."
+        "text": "Write C# code in the editor, or open an example."
       },
       "run": {
         "title": "Run",
@@ -178,7 +191,7 @@
     "gone": "This mistake is no longer in your code.",
     "tryRunning": "Now run the program to see the result.",
     "next": "Next mistake",
-    "javacMessage": "Message from javac",
+    "compilerMessage": "Message from the compiler",
     "why": "Why is it wrong?",
     "how": "How do I fix it?",
     "correctExample": "An example of correct code",
@@ -195,7 +208,7 @@
     "noRule": "The system collected these facts, but no rule matches them."
   },
   "lessons": {
-    "title": "Learn Java",
+    "title": "Learn C#",
     "search": "Search topics and mistakes",
     "list": "Lessons",
     "nothing": "Nothing found. Try another word.",
@@ -204,8 +217,8 @@
     "example": "Example",
     "before": "Wrong code",
     "after": "Correct code",
-    "javacSays": "javac says: {{message}}",
-    "javacAccepts": "javac accepts this code and reports nothing.",
+    "compilerSays": "The compiler says: {{message}}",
+    "compilerAccepts": "The compiler accepts this code and reports nothing.",
     "cause": "Cause",
     "fix": "Fix",
     "previous": "Previous",
@@ -219,6 +232,21 @@
     "bringBack": "Bring it back",
     "contents": "{{topics}} topics · {{mistakes}} mistakes",
     "place": "Topic {{number}} of {{total}}"
+  },
+  "book": {
+    "title": "C# Lesson",
+    "subtitle": "CSharpNotesForProfessionals.pdf · read and learn C#",
+    "open": "Open in new tab",
+    "toolbar": "PDF controls",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageNumber": "Page number",
+    "page": "Page {{page}} of {{total}}",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fit": "Fit width",
+    "loading": "Opening the PDF…",
+    "error": "The PDF could not be opened. You can open it in a new tab instead."
   },
   "history": {
     "title": "Your saved code",
@@ -255,5 +283,70 @@
     "example": "For example: Loop exercise",
     "optional": "You can leave this empty.",
     "cancel": "Cancel"
+  },
+  "tagline": "Expert System for C# programming errors",
+  "status": {
+    "connected": "Server connected",
+    "offline": "Server offline",
+    "connecting": "Checking server…"
+  },
+  "offline": {
+    "title": "Serverwh is offline",
+    "text": "The app cannot reach the Flask backend that runs the C# analyzer, so your code was not checked.",
+    "howToFix": "How to fix it",
+    "step1": "Open a terminal in the project folder and start the backend:",
+    "step1Note": "On Windows use .venv\\Scripts\\python app.py. On macOS or Linux use .venv/bin/python app.py.",
+    "step2": "Make sure the .NET 10 SDK is installed:",
+    "step2Note": "The result must show 10.x. If it does not, install the .NET 10 SDK, then restart the backend.",
+    "retry": "Try again"
+  },
+  "diagnosis": {
+    "eyebrow": "Expert system diagnosis",
+    "title": "Diagnosis",
+    "count_one": "{{count}} error found",
+    "count_other": "{{count}} errors found",
+    "compilerMessage": "Compiler message",
+    "cause": "Cause",
+    "fix": "How to fix",
+    "diffLabel": "Suggested change",
+    "applyFix": "Apply fix",
+    "viewLesson": "View lesson",
+    "rules": "Rules that concluded",
+    "noAutoFix": "This fix cannot be applied automatically. Edit the code as described above.",
+    "noRule": "No expert rule matches this error yet, so only the compiler message is shown.",
+    "otherErrors": "Other errors ({{count}})",
+    "line": "Line {{line}}",
+    "errorNumber": "Error {{number}}",
+    "emptyTitle": "How to use C# Error Expert",
+    "steps": {
+      "write": {
+        "title": "1. Write C# code",
+        "text": "Type or paste code in the editor, or open an example."
+      },
+      "analyze": {
+        "title": "2. Check it",
+        "text": "Press “Analyze Code”. The code is checked with the real .NET C# compiler."
+      },
+      "learn": {
+        "title": "3. Fix and learn",
+        "text": "Read the cause, apply the fix, and open the lesson to learn more."
+      }
+    },
+    "loading": "Checking your code…",
+    "cleanTitle": "No errors found!",
+    "cleanText": "The C# compiler accepted this code. This does not prove that the program does everything you want.",
+    "errorTitle": "The code could not be checked",
+    "fixApplied": "Fix applied. Checking the code again…"
+  },
+  "evidence": {
+    "title": "Tell us more about your code",
+    "intro": "No rule matches this error yet. Answer a question or pick the example that looks like your code, then the system will check again.",
+    "check": "Check again with this evidence",
+    "orExamples": "Or pick the example that looks like your code",
+    "examplesTitle": "Which example looks like your mistake?",
+    "examplesText": "Choose a situation and compare the wrong code with the correct code.",
+    "broken": "Wrong code",
+    "corrected": "Correct code",
+    "useExample": "Use this example as evidence"
   }
 }

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 export const PAGES = {
   '#/': { name: 'analyze', icon: 'code' },
   '#/lessons': { name: 'lessons', icon: 'book' },
+  '#/book': { name: 'book', icon: 'file' },
   '#/history': { name: 'history', icon: 'clock' },
 };
 

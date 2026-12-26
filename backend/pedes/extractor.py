@@ -1,73 +1,101 @@
-"""Runs the Java helper that turns source code into facts. This never runs the student's code; runner.py does."""
+"""Builds and runs the C# analyzer that turns source code into facts.
+
+The analyzer is a small .NET program that uses Roslyn (the C# compiler) and prints JSON facts.
+The code is only analyzed: nothing is compiled to a file and nothing is executed here.
+"""
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-JDK_VERSION = 25  # The helper uses an internal javac option, so the version is fixed.
-TIMEOUT_SECONDS = 10
-SOURCE = Path(__file__).resolve().parent.parent / "extractor" / "FactExtractor.java"
-BUILD = SOURCE.parent / "build"
-EXPORTS = [arg for package in ("api", "util")
-           for arg in ("--add-exports", f"jdk.compiler/com.sun.tools.javac.{package}=ALL-UNNAMED")]
+DOTNET_MAJOR = 10  # The analyzer targets .NET 10, so a .NET 10 SDK must be installed.
+TIMEOUT_SECONDS = 20
+BUILD_TIMEOUT_SECONDS = 300
+SOURCE = Path(__file__).resolve().parent.parent / "analyzer"
+BUILD = SOURCE / "build"
 
 
 class ExtractorError(Exception):
-    """The Java helper could not analyze the code."""
+    """The analyzer could not analyze the code."""
 
 
-def tool(name):
-    home = os.environ.get("PEDES_JAVA_HOME") or os.environ.get("JAVA_HOME")
-    path = shutil.which(name, path=str(Path(home) / "bin")) if home else shutil.which(name)
+def tool(name="dotnet"):
+    """The full path of the dotnet program. PEDES_DOTNET can point to it when it is not on PATH."""
+    override = os.environ.get("PEDES_DOTNET")
+    if override and Path(override).is_file():
+        return override
+    path = shutil.which(override or name)
     if not path:
-        raise ExtractorError(f"'{name}' was not found. Install JDK {JDK_VERSION} or set PEDES_JAVA_HOME.")
+        raise ExtractorError(f"'{name}' was not found. Install the .NET {DOTNET_MAJOR} SDK or set PEDES_DOTNET.")
     return path
 
 
-def _run(command, **options):
+def _run(command, timeout=TIMEOUT_SECONDS, **options):
     try:
-        done = subprocess.run(command, capture_output=True, timeout=TIMEOUT_SECONDS, **options)
+        done = subprocess.run(command, capture_output=True, timeout=timeout, **options)
     except subprocess.TimeoutExpired as error:
-        raise ExtractorError(f"Java did not finish within {TIMEOUT_SECONDS} seconds.") from error
+        raise ExtractorError(f"{Path(command[0]).name} did not finish within {timeout} seconds.") from error
     if done.returncode != 0:
-        raise ExtractorError(done.stderr.decode("utf-8", "replace")[-2000:])
+        message = done.stderr.decode("utf-8", "replace") or done.stdout.decode("utf-8", "replace")
+        raise ExtractorError(message[-2000:])
     return done.stdout
 
 
-def build():
-    """Compile the helper once per version of its source and return the folder with its classes.
+def _sdk_version():
+    """The newest installed SDK, after checking that it can target .NET 10."""
+    known = _run([tool(), "--list-sdks"], timeout=BUILD_TIMEOUT_SECONDS).decode("utf-8", "replace")
+    versions = [line.split()[0] for line in known.splitlines() if line.strip()]
+    if not any(version.startswith(f"{DOTNET_MAJOR}.") for version in versions):
+        found = ", ".join(versions) or "none"
+        raise ExtractorError(f".NET SDK {DOTNET_MAJOR} is required, found: {found}. Install the .NET {DOTNET_MAJOR} SDK.")
+    return versions[0]
 
-    It is compiled in a temporary folder and then renamed, so another process never sees half of it.
+
+def _source_hash():
+    digest = hashlib.sha256()
+    files = sorted(path for path in SOURCE.rglob("*")
+                   if path.is_file() and "build" not in path.relative_to(SOURCE).parts[:1])
+    for path in files:
+        digest.update(str(path.relative_to(SOURCE)).encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def build():
+    """Build the analyzer once per version of its source and return the folder with Analyzer.dll.
+
+    It is built in a temporary folder and then renamed, so another process never sees half of it.
     """
-    target = BUILD / hashlib.sha256(SOURCE.read_bytes()).hexdigest()[:16]
+    target = BUILD / _source_hash()
     if target.exists():
         return target
-    version = _run([tool("javac"), "-version"]).decode()
-    if not re.search(rf"\b{JDK_VERSION}\b", version):
-        raise ExtractorError(f"JDK {JDK_VERSION} is required, found: {version.strip()}. Set PEDES_JAVA_HOME.")
+    _sdk_version()
     BUILD.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as folder:
-        classes = Path(folder) / "classes"
-        _run([tool("javac"), *EXPORTS, "-d", str(classes), str(SOURCE)])
+        folder = Path(folder)
+        project = folder / "project"
+        shutil.copytree(SOURCE, project, ignore=shutil.ignore_patterns("build", "bin", "obj"))
+        out = folder / "out"
+        _run([tool(), "build", str(project / "Analyzer.csproj"), "-c", "Release", "-o", str(out),
+              "--nologo", "-v", "q", "-p:UseSharedCompilation=false"], timeout=BUILD_TIMEOUT_SECONDS)
         try:
-            classes.rename(target)
+            out.rename(target)
         except OSError:
             if not target.exists():  # Otherwise another process finished first, which is fine.
                 raise
     return target
 
 
-def extract(code, output=None):
-    """Return {kind, line, message, facts} for each error and observation, ordered by line.
+def extract(code):
+    """Return [{kind, line, start, end, message, facts, fix}] for each compiler error, in line order.
 
-    Within a line, syntax errors come first, as javac reports them first.
-    With an `output` folder, code without errors is also compiled into it.
+    `fix` is null or {edits: [{start, end, text}], before, after}: text edits that would repair
+    the mistake in the student's own code, with the touched line before and after.
     """
     classes = build()
-    facts = _run([tool("java"), "-Xmx256m", *EXPORTS, "-cp", str(classes), "FactExtractor",
-                  *([str(output)] if output else [])], input=code.encode("utf-8"))
-    return sorted(json.loads(facts), key=lambda p: p["line"])
+    analyzer = classes / "Analyzer.dll"
+    facts = _run([tool(), str(analyzer)], input=code.encode("utf-8"))
+    return sorted(json.loads(facts), key=lambda problem: problem["line"])

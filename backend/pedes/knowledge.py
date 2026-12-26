@@ -1,10 +1,8 @@
 """Loads the JSON knowledge files into SQLite at startup and reads them back for the engine."""
 import difflib
 import json
-import re
 import sqlite3
 import string
-import textwrap
 from contextlib import closing, contextmanager
 from pathlib import Path
 
@@ -15,24 +13,15 @@ STATUSES = {"draft", "approved", "rejected"}
 EXPLANATIONS = ("cause_km", "cause_en", "fix_km", "fix_en")
 TOPIC_TEXTS = ("title_km", "title_en", "text_km", "text_en", "parts", "code", "output")
 
-# Around the lines of an example that is not a whole program.
-FRAME = """public class Main {
-    public static void main(String[] args) {
-%s
-    }
-}
-"""
-
 SCHEMA = """
 DROP TABLE IF EXISTS rules;
 DROP TABLE IF EXISTS entries;
 DROP TABLE IF EXISTS categories;
-DROP TABLE IF EXISTS crashes;
 DROP TABLE IF EXISTS topics;
 DROP TABLE IF EXISTS lessons;
+DROP TABLE IF EXISTS facts;
 CREATE TABLE lessons (id TEXT PRIMARY KEY, number INTEGER NOT NULL UNIQUE, content TEXT NOT NULL);
 CREATE TABLE topics (id TEXT PRIMARY KEY, lesson TEXT NOT NULL REFERENCES lessons(id), content TEXT NOT NULL);
-CREATE TABLE crashes (exception TEXT PRIMARY KEY, topic TEXT NOT NULL REFERENCES topics(id), content TEXT NOT NULL);
 CREATE TABLE categories (id TEXT PRIMARY KEY, name TEXT NOT NULL, name_km TEXT NOT NULL);
 CREATE TABLE entries (
     id TEXT PRIMARY KEY, lesson TEXT NOT NULL REFERENCES lessons(id),
@@ -42,6 +31,7 @@ CREATE TABLE rules (
     rule_id TEXT PRIMARY KEY, entry_id TEXT REFERENCES entries(id), status TEXT NOT NULL,
     priority INTEGER NOT NULL, conditions TEXT NOT NULL, adds TEXT NOT NULL
 );
+CREATE TABLE facts (name TEXT PRIMARY KEY);
 """
 
 
@@ -63,9 +53,6 @@ def load(database, folder=FOLDER):
         for path in sorted((folder / "lessons").glob("*.json")):
             with _errors_in(path.name):
                 _add_lesson(db, read_json(path))
-        with _errors_in("crashes.json"):
-            for crash in read_json(folder / "crashes.json"):
-                _add_crash(db, crash)
         with _errors_in("categories.json"):
             db.executemany("INSERT INTO categories VALUES (:id, :name, :name_km)", read_json(folder / "categories.json"))
         with _errors_in("shared_rules.json"):
@@ -78,12 +65,15 @@ def load(database, folder=FOLDER):
             # What a rule adds can be used by the next rule, so it is a fact as well.
             every_rule = shared + [rule for entry in entries.values() for rule in entry["rules"]]
             facts = set(read_json(folder / "facts.json")).union(*(rule["adds"] for rule in every_rule))
+        db.executemany("INSERT INTO facts VALUES (?)", [(name,) for name in sorted(facts)])
         for rule in shared:
             with _errors_in("shared_rules.json"):
                 _add_rule(db, rule, None, rule["status"], facts)
         for name, entry in entries.items():
             with _errors_in(name):
                 _add_entry(db, entry, facts)
+        with _errors_in("questions.json"):
+            _check_guide(read_json(folder / "questions.json"), facts, entries)
         _check_conclusions(db)
 
 
@@ -116,18 +106,9 @@ def _add_lesson(db, lesson):
         if any(not part[field] for part in topic["parts"] for field in ("code", "means_km", "means_en")):
             raise ValueError(f"topic {topic['id']!r}: a part is empty")
         code = topic["code"]
-        program = code if "class " in code else FRAME % textwrap.indent(code.rstrip("\n"), " " * 8)
+        # C# examples are complete top-level programs, so they run as written.
         db.execute("INSERT INTO topics VALUES (?, ?, ?)",
-                   (topic["id"], lesson["id"], json.dumps(topic | {"program": program}, ensure_ascii=False)))
-
-
-def _add_crash(db, crash):
-    if any(not crash[field] for field in EXPLANATIONS):
-        raise ValueError(f"{crash['exception']}: a text is empty")
-    if not db.execute("SELECT 1 FROM topics WHERE id = ?", (crash["topic"],)).fetchone():
-        raise ValueError(f"{crash['exception']}: no topic named {crash['topic']!r}")
-    db.execute("INSERT INTO crashes VALUES (?, ?, ?)",
-               (crash["exception"], crash["topic"], json.dumps(crash, ensure_ascii=False)))
+                   (topic["id"], lesson["id"], json.dumps(topic | {"program": code}, ensure_ascii=False)))
 
 
 def _add_entry(db, entry, facts):
@@ -174,6 +155,50 @@ def _check_facts(place, used, facts):
         raise ValueError(f"{place}: there is no fact named {name!r}{hint}")
 
 
+def _check_guide(guide, facts, entries):
+    """The questions file can ask only about real facts and show examples of real entries."""
+    if not isinstance(guide, dict) or not isinstance(guide.get("facts"), dict) or not isinstance(guide.get("symptoms"), list):
+        raise ValueError("needs facts and symptoms")
+    for name, question in guide["facts"].items():
+        if name not in facts:
+            raise ValueError(f"questions.json: there is no fact named {name!r}")
+        if not isinstance(question, dict):
+            raise ValueError(f"{name}: the question must be an object")
+        for field in ("question_en", "question_km", "example_en", "example_km"):
+            if not question.get(field):
+                raise ValueError(f"{name}: {field} is empty")
+        options = question.get("options")
+        if options is None:
+            continue
+        if not isinstance(options, list) or not options:
+            raise ValueError(f"{name}: options must be a non-empty list")
+        for option in options:
+            if not isinstance(option, dict) or "value" not in option:
+                raise ValueError(f"{name}: every option needs a value")
+            if not isinstance(option["value"], (str, int, float, bool)):
+                raise ValueError(f"{name}: an option value must be a word, a number, true or false")
+            if not option.get("label_en") or not option.get("label_km"):
+                raise ValueError(f"{name}: every option needs an English and Khmer label")
+    ids = {entry["id"] for entry in entries.values()}
+    seen = set()
+    for symptom in guide["symptoms"]:
+        if not isinstance(symptom, dict) or not symptom.get("id"):
+            raise ValueError("questions.json: every symptom needs an id")
+        if symptom["id"] in seen:
+            raise ValueError(f"{symptom['id']}: another symptom has the same id")
+        seen.add(symptom["id"])
+        if symptom.get("entry") not in ids:
+            raise ValueError(f"{symptom['id']}: no entry named {symptom.get('entry')!r}")
+        evidence = symptom.get("evidence")
+        if not isinstance(evidence, dict) or not evidence:
+            raise ValueError(f"{symptom['id']}: evidence must be a non-empty object")
+        for name, value in evidence.items():
+            if name not in facts:
+                raise ValueError(f"{symptom['id']}: there is no fact named {name!r}")
+            if not isinstance(value, (str, int, float, bool)):
+                raise ValueError(f"{symptom['id']}: the evidence for {name!r} must be a word, a number, true or false")
+
+
 def _check_conclusions(db):
     """A diagnosis must name an existing entry, and a category must match that entry's own."""
     categories_by_entry = dict(db.execute("SELECT id, category FROM entries").fetchall())
@@ -210,14 +235,17 @@ def topics(database):
             "SELECT topics.* FROM topics JOIN lessons ON lessons.id = lesson ORDER BY number, topics.rowid")}
 
 
-def explain_crash(output, database):
-    """Why a program stopped, from the last exception in its output, or None when that is not a known one."""
-    found = re.findall(r'Exception in thread "[^"]*" (?:\w+\.)*(\w+)', output)
-    with closing(connect(database)) as db:
-        row = found and db.execute("SELECT content FROM crashes WHERE exception = ?", (found[-1],)).fetchone()
-    return json.loads(row["content"]) if row else None
-
-
 def categories(database):
     with closing(connect(database)) as db:
         return {row["id"]: dict(row) for row in db.execute("SELECT * FROM categories")}
+
+
+def facts(database):
+    """The names of every fact the rules or the analyzer can use."""
+    with closing(connect(database)) as db:
+        return {row["name"] for row in db.execute("SELECT name FROM facts")}
+
+
+def evidence_guide():
+    """The questions to ask and examples to show when no rule matches an error."""
+    return read_json(FOLDER / "questions.json")

@@ -1,51 +1,25 @@
 import { useTranslation } from 'react-i18next';
-import { SIZES } from './sizes.js';
 
-/** The line below the panels: problems found, suggestions, cursor position and text size. */
-export default function StatusBar({
-  isChecking,
-  problemCount,
-  onShowProblems,
-  cursor,
-  onSuggest,
-  size,
-  onSize,
-}) {
+/** Under the editor: line and column, the C# runtime, whether checking, and the real backend state. */
+export default function StatusBar({ cursor, checking, connection }) {
   const { t } = useTranslation();
-
-  function problemText() {
-    if (isChecking) return t('editor.checking');
-    if (problemCount === 0) return t('editor.noProblems');
-    return t('editor.problemCount', { count: problemCount });
-  }
-
+  const key = connection === 'online' ? 'connected' : connection === 'offline' ? 'offline' : 'connecting';
   return (
-    <footer className="status">
-      <button className={problemCount > 0 ? 'link found-some' : 'link'} onClick={onShowProblems}>
-        {problemText()}
-      </button>
-      {onSuggest && (
-        <button className="link suggest" title={t('editor.suggestHelp')} onClick={onSuggest}>
-          {t('editor.suggest')} <kbd>Ctrl+Space</kbd>
-        </button>
-      )}
-      <span className="position">{t('editor.position', cursor)} · Java 25</span>
-      <div className="sizes" role="group" aria-label={t('editor.textSize')}>
-        <button
-          className="quiet"
-          aria-label={t('editor.smaller')}
-          disabled={size <= SIZES.min}
-          onClick={() => onSize(size - 1)}>
-          A−
-        </button>
-        <button
-          className="quiet"
-          aria-label={t('editor.larger')}
-          disabled={size >= SIZES.max}
-          onClick={() => onSize(size + 1)}>
-          A+
-        </button>
-      </div>
+    <footer className="statusbar">
+      <span className="status-item position">{t('editor.position', cursor)}</span>
+      <span className="status-item runtime">.NET / C#</span>
+      <span className="status-right">
+        {checking && (
+          <span className="status-item checking" aria-live="polite">
+            <span className="spinner tiny" aria-hidden="true" />
+            {t('editor.checking')}
+          </span>
+        )}
+        <span className={`status-item connection ${connection}`} role="status" aria-live="polite">
+          <span className="dot" aria-hidden="true" />
+          {t(`status.${key}`)}
+        </span>
+      </span>
     </footer>
   );
 }

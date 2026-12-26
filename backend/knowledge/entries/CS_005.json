@@ -1,0 +1,36 @@
+{
+  "id": "CS_005",
+  "category": "variable",
+  "lesson": "basics",
+  "topic": "statements",
+  "name": "Wrong capital letters",
+  "name_km": "អក្សរធំ-តូចខុស",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "console.WriteLine(\"Hello!\");",
+  "broken_code": "console.WriteLine(\"Hello!\");\n",
+  "corrected_code": "Console.WriteLine(\"Hello!\");\n",
+  "compiler_output": "The name 'console' does not exist in the current context",
+  "rules": [
+    {
+      "rule_id": "CS_005.1",
+      "priority": 90,
+      "conditions": { "issue": "UNKNOWN_NAME", "wrong_capitals": true },
+      "adds": { "diagnosis": "CS_005" }
+    },
+    {
+      "rule_id": "CS_005.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_005" },
+      "adds": { "category": "variable", "advice": "MATCH_CAPITALS" }
+    }
+  ],
+  "cause_km": "C# ប្រកាន់អក្សរធំ-តូច។ វាមិនស្គាល់ {name} ទេ ព្រោះឈ្មោះនោះសរសេរជា {correct_name}។ នៅបន្ទាត់ទី {line} ក៏គ្មានអ្វីផ្សេងមានឈ្មោះនោះដែរ។",
+  "cause_en": "C# sees a difference between capital and small letters. It does not know {name}, because the name is written {correct_name}. On line {line} nothing else has that name either.",
+  "fix_km": "សរសេរ {correct_name} ជំនួស {name}។ ឈ្មោះក្នុង C# ត្រូវតែត្រូវនឹងអក្សរធំ-តូចឲ្យជាក់លាក់។",
+  "fix_en": "Write {correct_name} instead of {name}. Names in C# must match the capitals exactly.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS0103",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0103"
+  }
+}

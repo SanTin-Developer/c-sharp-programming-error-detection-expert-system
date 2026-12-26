@@ -1,4 +1,4 @@
-"""Forward-chaining inference engine. It knows nothing about Java; all knowledge is in the rules."""
+"""Forward-chaining inference engine. It knows nothing about C#; all knowledge is in the rules."""
 from .conditions import holds, same
 
 

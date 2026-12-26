@@ -1,0 +1,36 @@
+{
+  "id": "CS_008",
+  "category": "operator",
+  "lesson": "basics",
+  "topic": "variables",
+  "name": "= instead of == in a condition",
+  "name_km": "ប្រើ = ជំនួស == ក្នុងលក្ខខណ្ឌ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (age = 20) {",
+  "broken_code": "int age = 18;\nif (age = 20) {\n    Console.WriteLine(\"Adult\");\n}\n",
+  "corrected_code": "int age = 18;\nif (age == 20) {\n    Console.WriteLine(\"Adult\");\n}\n",
+  "compiler_output": "Cannot implicitly convert type 'int' to 'bool'",
+  "rules": [
+    {
+      "rule_id": "CS_008.1",
+      "priority": 90,
+      "conditions": { "issue": "ASSIGNMENT_IN_CONDITION" },
+      "adds": { "diagnosis": "CS_008" }
+    },
+    {
+      "rule_id": "CS_008.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_008" },
+      "adds": { "category": "operator", "advice": "USE_COMPARISON" }
+    }
+  ],
+  "cause_km": "នៅបន្ទាត់ទី {line} លក្ខខណ្ឌត្រូវតែឲ្យ true ឬ false។ សញ្ញា = មួយដាក់តម្លៃចូល {name} ដូច្នេះលក្ខខណ្ឌមានតម្លៃ 20 ដែលជា int មិនមែន true ឬ false ទេ។ ដើម្បីសួរថាតើតម្លៃពីរស្មើគ្នាឬអត់ C# ប្រើសញ្ញាស្មើគ្នាពីរ ==។",
+  "cause_en": "On line {line}, a condition must give true or false. One equals sign = puts a value into {name}, so the condition has the value 20, which is an int, not true or false. To ask whether two values are equal, C# uses two equals signs ==.",
+  "fix_km": "ប្រើ == ដើម្បីប្រៀបធៀប៖ if ({name} == 20)។ ទុក = សម្រាប់តែដាក់តម្លៃឲ្យអថេរ។",
+  "fix_en": "Use == to compare: if ({name} == 20). Keep = only for giving a value to a variable.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

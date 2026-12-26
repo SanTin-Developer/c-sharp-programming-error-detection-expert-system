@@ -1,14 +1,15 @@
-/* CodeEditor.jsx */
+/* CodeMirror editor, shared by the Code page, lessons and history */
 .code {
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--ground);
+  background: var(--code-bg);
 }
 .cm-editor {
   max-height: 60vh;
   color: var(--text);
   font-size: var(--code-size);
+  background: transparent;
 }
 .cm-editor.cm-focused {
   outline: none;
@@ -16,68 +17,91 @@
 .cm-editor .cm-scroller {
   font-family: var(--mono);
   font-variant-ligatures: none;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 .cm-editor .cm-content {
-  padding-block: 0.6rem;
-  caret-color: var(--text);
+  padding-block: 10px;
+  caret-color: var(--accent);
+}
+.cm-editor .cm-lineNumbers .cm-gutterElement {
+  padding: 0 8px 0 12px;
+  color: var(--code-gutter);
 }
 .cm-editor .cm-gutters {
   border: 0;
-  background: inherit;
-  color: #85858b;
+  border-right: 1px solid var(--border);
+  background: var(--code-gutter-bg);
+  color: var(--code-gutter);
 }
 .cm-editor .cm-placeholder {
   color: var(--muted);
   font-family: var(--ui);
 }
 .cm-editor .cm-line {
-  padding: 0 0.75rem 0 0.5rem;
+  padding: 0 12px 0 10px;
 }
 .cm-editor .cm-activeLine,
 .cm-editor .cm-activeLineGutter {
-  background: #1b1b1e;
+  background: rgba(139, 124, 246, 0.06);
 }
 .cm-editor .cm-activeLineGutter {
   color: var(--text);
+}
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused .cm-selectionBackground {
+  background: rgba(139, 124, 246, 0.28) !important;
+}
+.cm-editor .cm-cursor {
+  border-left-color: var(--accent-hover);
 }
 .cm-editor .cm-tooltip {
   overflow: hidden;
   border: 1px solid var(--edge);
   border-radius: 10px;
-  background: var(--raised);
+  background: var(--panel-2);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgba(4, 8, 20, 0.55);
 }
 .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
   max-height: 17rem;
   font-family: var(--mono);
 }
 .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
-  padding: 0.3rem 0.8rem;
+  padding: 5px 12px;
 }
 .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
-  background: var(--edge);
+  background: var(--accent-soft);
   color: var(--text);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .cm-editor .cm-completionDetail {
-  margin-left: 1rem;
+  margin-left: 16px;
   font-family: var(--ui);
   font-size: 0.9em;
-  color: var(--soft);
+  color: var(--muted);
   font-style: normal;
 }
 .cm-editor .cm-completionMatchedText {
-  color: var(--blue);
+  color: var(--accent-hover);
   text-decoration: none;
 }
-.cm-editor .cm-line.current {
-  background: var(--orange-ground);
+
+/* Mistake marks: a red bar down the left of the line, a wavy underline and a numbered badge */
+.cm-line.error-line {
+  background: var(--error-soft);
+  box-shadow: inset 3px 0 0 var(--error);
+}
+.cm-line.error-line.current {
+  background: rgba(255, 157, 170, 0.16);
+  box-shadow: inset 4px 0 0 var(--error);
 }
 .cm-line.changed {
-  background: var(--blue-ground);
+  background: var(--success-soft);
+  box-shadow: inset 3px 0 0 var(--success);
 }
 .mistake {
   cursor: pointer;
-  text-decoration: underline wavy var(--orange) 1.5px;
+  text-decoration: underline wavy var(--error) 1.5px;
   text-underline-offset: 4px;
 }
 .missing {
@@ -86,27 +110,28 @@
   height: 1.1em;
   margin-left: 2px;
   vertical-align: middle;
-  border: 1.5px dashed var(--orange);
+  border: 1.5px dashed var(--error);
   border-radius: 3px;
 }
 .badge,
 .badge:hover:not(:disabled) {
   display: inline-grid;
   place-items: center;
-  width: 1.35em;
-  height: 1.35em;
+  width: 1.4em;
+  height: 1.4em;
   min-height: 0;
-  margin-left: 0.6em;
+  margin-left: 10px;
   padding: 0;
-  border: 1.5px solid var(--orange);
+  border: 1.5px solid var(--error);
   border-radius: 50%;
-  background: none;
-  color: var(--orange);
-  font: 600 0.9em/1 var(--ui);
+  background: var(--panel);
+  color: var(--error);
+  font: 700 0.85em/1 var(--ui);
   vertical-align: middle;
 }
 .badge.selected,
 .badge.selected:hover:not(:disabled) {
-  background: var(--orange);
-  color: var(--ground);
+  border-color: var(--error);
+  background: var(--error);
+  color: #1a1118;
 }

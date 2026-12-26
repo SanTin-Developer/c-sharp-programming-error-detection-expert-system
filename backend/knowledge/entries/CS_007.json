@@ -1,0 +1,36 @@
+{
+  "id": "CS_007",
+  "category": "data_type",
+  "lesson": "basics",
+  "topic": "variables",
+  "name": "Text stored in a whole number",
+  "name_km": "អត្ថបទដាក់ក្នុងលេខគត់",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int age = \"20\";",
+  "broken_code": "int age = \"20\";\nConsole.WriteLine(age);\n",
+  "corrected_code": "int age = 20;\nConsole.WriteLine(age);\n",
+  "compiler_output": "Cannot implicitly convert type 'string' to 'int'",
+  "rules": [
+    {
+      "rule_id": "CS_007.1",
+      "priority": 90,
+      "conditions": { "issue": "TYPE_MISMATCH", "found_type": "string", "required_type": "int" },
+      "adds": { "diagnosis": "CS_007" }
+    },
+    {
+      "rule_id": "CS_007.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_007" },
+      "adds": { "category": "data_type", "advice": "REMOVE_QUOTES" }
+    }
+  ],
+  "cause_km": "អថេរ {name} មានប្រភេទ int ដែលរក្សាលេខគត់។ នៅបន្ទាត់ទី {line} អ្នកបានឲ្យតម្លៃប្រភេទ string ព្រោះ \"20\" នៅក្នុងសញ្ញាផ្អៀងពីរ ហើយ C# ឃើញវាជាអត្ថបទ មិនមែនជាលេខទេ។",
+  "cause_en": "The variable {name} has type int, which holds whole numbers. On line {line} you gave it a value of type string, because \"20\" is in double quotes and C# sees it as text, not as a number.",
+  "fix_km": "ដកសញ្ញាផ្អៀងពីរចេញសម្រាប់លេខ៖ int {name} = 20; ប្រើ string ជំនួស int ប្រសិនបើតម្លៃនោះគួរទុកជាអត្ថបទ។",
+  "fix_en": "Remove the quotes for a number: int {name} = 20; Use string instead of int if the value should stay as text.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS0029",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0029"
+  }
+}

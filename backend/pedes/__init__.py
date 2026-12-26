@@ -3,7 +3,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from . import history, knowledge, runner
+from . import history, knowledge
 from .analysis import add_english, analyze
 from .extractor import ExtractorError
 
@@ -18,7 +18,7 @@ def create_app(config=None):
         DATABASE=str(Path(app.instance_path) / "pedes.sqlite3"),
         ALLOW_DRAFT=True,  # Set to False once the team has approved the rules.
         MAX_CONTENT_LENGTH=256 * 1024,
-        # Runs start programs on this computer, so other websites must not reach them through a fake host name.
+        # The backend is for this computer only, so other websites must not reach it through a fake host name.
         TRUSTED_HOSTS=["localhost", "127.0.0.1"],
     )
     app.config.update(config or {})
@@ -34,7 +34,29 @@ def create_app(config=None):
     def body_too_large(_error):
         return fail(413, "too_long")
 
-    def analyze_request(output=None):
+    def evidence_in_request():
+        """Facts the student confirmed in the app, or None when the body has unusable evidence."""
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict) or "evidence" not in body:
+            return {}
+        extra = body["evidence"]
+        if not isinstance(extra, dict) or len(extra) > 20:
+            return None
+        allowed = knowledge.facts(app.config["DATABASE"])
+        for name, value in extra.items():
+            if not isinstance(name, str) or name not in allowed:
+                return None
+            if isinstance(value, bool):
+                continue
+            if isinstance(value, str):
+                if len(value) > 100:
+                    return None
+                continue
+            if not isinstance(value, (int, float)):
+                return None
+        return extra
+
+    def analyze_request():
         """Analyze the code in the request. Returns (code, results, None) or (None, None, error)."""
         body = request.get_json(silent=True)
         code = body.get("code") if isinstance(body, dict) else None
@@ -42,51 +64,24 @@ def create_app(config=None):
             return None, None, fail(400, "empty_code")
         if len(code) > MAX_CODE_LENGTH:
             return None, None, fail(413, "too_long")
+        extra = evidence_in_request()
+        if extra is None:
+            return None, None, fail(400, "bad_evidence")
         try:
-            return code, analyze(code, app.config["DATABASE"], app.config["ALLOW_DRAFT"], output), None
+            return code, analyze(code, app.config["DATABASE"], app.config["ALLOW_DRAFT"], extra), None
         except ExtractorError as error:
-            app.logger.error("Extractor failed: %s", error)
+            app.logger.error("Analyzer failed: %s", error)
             return None, None, fail(503, "analysis_failed")
+
+    @app.get("/api/health")
+    def health():
+        """Lets the app show whether the backend can be reached and is ready to analyze."""
+        return jsonify(status="ok", engine="Roslyn", framework=".NET / C#")
 
     @app.post("/api/analyze")
     def analyze_code():
         _code, results, error = analyze_request()
         return error or jsonify(results=results)
-
-    @app.post("/api/runs")
-    def start_run():
-        folder = runner.new_folder()
-        _code, results, error = analyze_request(folder)
-        status, run_id = (None, None) if error else runner.start(folder)
-        if status != "running":
-            runner.remove(folder)
-        return error or (jsonify(status=status, id=run_id, results=results), 201 if run_id else 200)
-
-    @app.get("/api/runs/<run_id>")
-    def read_run(run_id):
-        run = runner.get(run_id)
-        if not run:
-            return fail(404, "run_gone")
-        part = run.read(request.args.get("from", 0, int))
-        crash = knowledge.explain_crash(run.output, app.config["DATABASE"]) if part["exit_code"] else None
-        return jsonify(part | {"crash": crash})
-
-    @app.post("/api/runs/<run_id>/input")
-    def type_into_run(run_id):
-        run, body = runner.get(run_id), request.get_json(silent=True)
-        if not run:
-            return fail(404, "run_gone")
-        if not isinstance(body, dict) or not isinstance(body.get("text"), str):
-            return fail(400, "no_text")
-        run.write(body["text"])
-        return "", 204
-
-    @app.delete("/api/runs/<run_id>")
-    def stop_run(run_id):
-        run = runner.get(run_id)
-        if run:
-            run.stop("stopped")
-        return "", 204
 
     def name_in_request():
         """The name for saved code: "" when none is given, None when it is not usable."""

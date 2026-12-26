@@ -1,5 +1,6 @@
 const PATHS = {
   alert: 'M12 4l9 16H3zM12 10v4M12 17v.01',
+  analyze: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21M11 8v6M8 11h6',
   array: 'M3 8h18v8H3zM9 8v8M15 8v8',
   back: 'M19 12H5M11 6l-6 6 6 6',
   box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
@@ -14,13 +15,17 @@ const PATHS = {
   down: 'M6 9l6 6 6-6',
   examples: 'M4 5h16M4 12h16M4 19h10',
   external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+  file: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
   globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
+  help: 'M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2.5-3 4M12 17v.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
   left: 'M14 6l-6 6 6 6',
   loop: 'M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5',
   math: 'M4 7h6M7 4v6M14 7h6M4.5 14.5l5 5M9.5 14.5l-5 5M14 17h6M17 14v.01M17 20v.01',
   method: 'M8 6h8v12H8zM2 12h6M16 12h6M19 9l3 3-3 3',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
   new: 'M12 5v14M5 12h14',
   play: 'M7 4.5v15l12-7.5z',
+  refresh: 'M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7',
   rename: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   right: 'M10 6l6 6-6 6',
   save: 'M6 4h12v16l-6-4-6 4z',
@@ -29,8 +34,11 @@ const PATHS = {
   silent:
     'M4 4l16 16M10 5.3A9.5 9.5 0 0 1 21 12a12 12 0 0 1-2.3 3.3M6.5 7A12 12 0 0 0 3 12c2 4 5 6.7 9 6.7a9 9 0 0 0 4-1M10 10a3 3 0 0 0 4 4',
   stop: 'M6 6h12v12H6z',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
   terminal: 'M3 5h18v14H3zM7 9l3 3-3 3M13 15h4',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  zoomIn: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21M11 8v6M8 11h6',
+  zoomOut: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21M8 11h6',
 };
 const FILLED = ['play', 'stop'];
 

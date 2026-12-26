@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './en.json';
 import km from './km.json';
+import { translateCompilerMessage } from './compilerMessages.js';
 import { readStored, store } from '@/shared/storage.js';
 
 export const LANGUAGES = { km: 'ខ្មែរ', en: 'English' };
@@ -32,5 +33,11 @@ export function localText(object, field) {
 /** "Lesson 5: Loops" in the chosen language. */
 export const lessonName = (t, lesson) =>
   t('lesson', { number: lesson.number, name: localText(lesson, 'name') });
+
+/** A message from the C# compiler: Khmer in Khmer, the compiler's own words in English. */
+export function localCompilerMessage(message) {
+  if (i18n.language !== 'km') return message;
+  return translateCompilerMessage(message);
+}
 
 export default i18n;

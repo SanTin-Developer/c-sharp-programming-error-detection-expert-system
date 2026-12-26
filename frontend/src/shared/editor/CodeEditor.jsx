@@ -9,7 +9,7 @@ const textSize = new Compartment();
 const texts = new Compartment(); // The language can change while the editor is open.
 
 /**
- * Java code with numbered mistakes. Without onChange it is read-only.
+ * C# code with numbered mistakes. Without onChange it is read-only.
  * `size` is the text size in pixels; without it the page's own size is used.
  * `marks` are {start, end, number, selected}; pass a new array only when they belong to `value`.
  */
@@ -77,12 +77,28 @@ export default function CodeEditor({
     },
     goToLine(number) {
       const { doc } = view.current.state;
-      const { from } = doc.line(Math.min(number, doc.lines));
+      const { from } = doc.line(Math.min(Math.max(1, number), doc.lines));
       view.current.dispatch({
         selection: { anchor: from },
         scrollIntoView: true,
       });
       view.current.focus();
+    },
+    /** Applies a fix from the analyzer: [{start, end, text}] in document offsets. */
+    applyEdits(edits) {
+      const current = view.current;
+      const { doc } = current.state;
+      const changes = [...edits]
+        .map((edit) => ({
+          from: Math.min(Math.max(0, edit.start), doc.length),
+          to: Math.min(Math.max(0, edit.end), doc.length),
+          insert: edit.text ?? '',
+        }))
+        .filter((change) => change.from <= change.to)
+        .sort((a, b) => a.from - b.from);
+      if (!changes.length) return;
+      current.dispatch({ changes });
+      current.focus();
     },
   }));
 

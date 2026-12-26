@@ -9,7 +9,7 @@ import Mistake from './Mistake.jsx';
 import Topic from './Topic.jsx';
 import './lessons.css';
 
-/** Java lessons: each teaches its topics first, and then shows the mistakes that belong to them. */
+/** C# lessons: each teaches its topics first, and then shows the mistakes that belong to them. */
 export default function LessonsPage(props) {
   const { t } = useTranslation();
   const [knowledge, setKnowledge] = useState(null);
@@ -24,13 +24,13 @@ export default function LessonsPage(props) {
   return <Lessons {...props} {...knowledge} />;
 }
 
-/** Everything a student may look for: the names, the code, and what javac says. */
+/** Everything a student may look for: the names, the code, and what the compiler says. */
 const textOf = (item, type) =>
   [
     item.id,
     ...[item.title_km, item.title_en, item.text_km, item.text_en],
     ...(item.parts ?? []).map((part) => part.code),
-    ...[item.name_km, item.name, item.sample, item.javac_output],
+    ...[item.name_km, item.name, item.sample, item.compiler_output],
     ...[type?.name_km, type?.name],
   ]
     .filter(Boolean)

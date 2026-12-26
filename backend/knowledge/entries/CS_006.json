@@ -1,0 +1,36 @@
+{
+  "id": "CS_006",
+  "category": "variable",
+  "lesson": "basics",
+  "topic": "program",
+  "name": "Name not declared",
+  "name_km": "ឈ្មោះមិនទាន់បានប្រកាស",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Console.WriteLine(name);",
+  "broken_code": "Console.WriteLine(name);\n",
+  "corrected_code": "string name = \"Dara\";\nConsole.WriteLine(name);\n",
+  "compiler_output": "The name 'name' does not exist in the current context",
+  "rules": [
+    {
+      "rule_id": "CS_006.1",
+      "priority": 90,
+      "conditions": { "issue": "UNKNOWN_NAME", "wrong_capitals": false },
+      "adds": { "diagnosis": "CS_006" }
+    },
+    {
+      "rule_id": "CS_006.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_006" },
+      "adds": { "category": "variable", "advice": "DECLARE_VARIABLE" }
+    }
+  ],
+  "cause_km": "C# មិនស្គាល់ឈ្មោះ {name} នៅបន្ទាត់ទី {line} ទេ ព្រោះគ្មានអថេរឈ្មោះនោះត្រូវបានប្រកាសពីមុនមក។ អថេរត្រូវបង្កើតជាមួយប្រភេទ និងតម្លៃជាមុនសិន ទើបអាចប្រើវាបាន។",
+  "cause_en": "C# does not know the name {name} on line {line}, because no variable with that name is declared before it. A variable must be created with its type and a value before it can be used.",
+  "fix_km": "ប្រកាសអថេរជាមុនបន្ទាត់នេះ ឧទាហរណ៍៖ string {name} = \"Dara\"; ឬពិនិត្យអក្ខរាវិរុទ្ធនៃ {name}។",
+  "fix_en": "Declare the variable before this line, for example: string {name} = \"Dara\"; or check the spelling of {name}.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS0103",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0103"
+  }
+}

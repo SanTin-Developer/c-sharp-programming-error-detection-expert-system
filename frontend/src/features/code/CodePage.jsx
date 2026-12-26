@@ -1,180 +1,171 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { listItems, ProblemList } from '@/features/problems';
-import { Console, useRun } from '@/features/run';
+import { DiagnosisPanel, listItems } from '@/features/problems';
 import CodeEditor from '@/shared/editor/CodeEditor.jsx';
-import ErrorNotice from '@/shared/ui/ErrorNotice.jsx';
 import NameDialog from '@/shared/ui/NameDialog.jsx';
-import Divider from './Divider.jsx';
 import ExamplesMenu from './ExamplesMenu.jsx';
-import RunButton from './RunButton.jsx';
-import { SIZES } from './sizes.js';
 import StatusBar from './StatusBar.jsx';
 import Toolbar from './Toolbar.jsx';
-import { usePhone } from './usePhone.js';
-import { useSetting } from './useSetting.js';
-import ViewTabs from './ViewTabs.jsx';
+import { useBackendStatus } from './useBackendStatus.js';
 import './code.css';
 
 /**
- * A code editor with a Run button. Beside it: the program's output, or its mistakes explained.
- * On a phone there is room for one of the three at a time. `draft` comes from useDraft.
+ * C# Error Expert workspace: the editor on the left, the diagnosis panel on the right.
+ * The code is only analyzed by the backend; it is never executed.
  */
 export default function CodePage({ draft, onToast }) {
   const { t } = useTranslation();
-  const isPhone = usePhone();
-  const [view, setView] = useState('output'); // or 'problems'
-  const [showsCode, setShowsCode] = useState(true); // Matters only on a phone.
-  const [picked, setPicked] = useState(null); // An item's id, '' for none, or null for the first open one.
+  const [picked, setPicked] = useState(null); // An item's id, or null for the first error.
   const [cursor, setCursor] = useState({ line: 1, column: 1 });
-  const [size, setSize] = useSetting('text-size', SIZES.start);
-  const [split, setSplit] = useSetting('split', 58);
   const [isNaming, setNaming] = useState(false);
-  const [error, setError] = useState('');
   const editor = useRef(null);
-  const { run, start, stop, type } = useRun();
-  const { code, analysis, isEmpty, isSaved } = draft;
+  const { status: backendStatus, check: checkBackend } = useBackendStatus();
+  const { code, analysis, isEmpty, isSaved, edit, recheck, open, save } = draft;
 
-  const items = useMemo(() => listItems(analysis), [analysis]);
-  const current =
-    picked === ''
-      ? undefined
-      : (items.find((item) => item.id === picked) ?? items.find((item) => !item.fixed));
-  const highlighted = view === 'problems' ? current?.id : null;
-  const marked = useMemo(
-    () =>
-      items.map((item, index) => ({ ...item, number: index + 1 })).filter((item) => !item.fixed),
-    [items]
-  );
+  const offline = backendStatus === 'offline' || analysis.error === 'unreachable';
+  const fresh = !analysis.error && analysis.code === code && Array.isArray(analysis.results);
+  const items = useMemo(() => (fresh ? listItems(analysis.results) : []), [fresh, analysis.results]);
+  const currentId =
+    picked && items.some((item) => item.id === picked) ? picked : (items[0]?.id ?? null);
+  const current = items.find((item) => item.id === currentId) ?? null;
   const marks = useMemo(
     () =>
-      marked.map(({ id, number, result: { start: from, end } }) => ({
-        start: from,
+      items.map(({ id, number, result: { start, end } }) => ({
+        start,
         end,
         number,
-        selected: id === highlighted,
+        selected: id === currentId,
       })),
-    [marked, highlighted]
+    [items, currentId]
   );
 
-  const isBusy = run.status === 'starting' || run.status === 'running';
-  const message = error || analysis.error;
-  const shown = isPhone && showsCode ? 'code' : view;
+  let state;
+  if (isEmpty && !analysis.error) state = 'empty';
+  else if (offline) state = 'offline';
+  else if (analysis.error) state = 'error';
+  else if (!fresh) state = 'loading';
+  else if (items.length === 0) state = 'clean';
+  else state = 'results';
 
-  function show(name) {
-    setShowsCode(name === 'code');
-    if (name !== 'code') setView(name);
-  }
+  // When the backend comes back after being offline, check the code again by itself.
+  const wasOnline = useRef(backendStatus === 'online');
+  useEffect(() => {
+    const online = backendStatus === 'online';
+    if (online && !wasOnline.current && analysis.error === 'unreachable' && !isEmpty) recheck();
+    wasOnline.current = online;
+  }, [backendStatus, analysis.error, isEmpty, recheck]);
 
-  async function runCode() {
-    if (isEmpty || isBusy) return;
-    setError('');
-    show('output');
-    const reply = await start(code);
-    if (!reply) return;
-    draft.setGoal(code, reply.results);
-    setPicked(null);
-    if (reply.status === 'mistakes') setView('problems');
-  }
+  const pick = useCallback((item) => {
+    setPicked(item.id);
+    requestAnimationFrame(() => editor.current?.goToLine(item.result.line));
+  }, []);
 
-  /** Clears what belongs to the old code before `load` opens other code. */
-  function replaceCode(load) {
-    if (isBusy) stop();
-    setPicked(null);
-    setView('output');
-    setShowsCode(true);
-    load();
-  }
-
-  async function save(name) {
-    try {
-      await draft.save(name);
-      onToast({ text: name ? t('editor.savedAs', { name }) : t('editor.saved') });
-    } catch (e) {
-      onToast({ text: t(`errors.${e.message}`), isError: true });
+  async function retry() {
+    const online = await checkBackend();
+    if (online && !isEmpty) {
+      setPicked(null);
+      recheck();
     }
   }
 
-  function goToLine(line) {
-    setShowsCode(true);
-    requestAnimationFrame(() => editor.current.goToLine(line)); // After the editor is visible.
+  function analyzeNow() {
+    if (isEmpty) {
+      editor.current?.focus();
+      return;
+    }
+    setPicked(null);
+    recheck();
   }
 
-  const runButton = <RunButton isBusy={isBusy} disabled={isEmpty} onRun={runCode} onStop={stop} />;
+  function replaceCode(load) {
+    setPicked(null);
+    load();
+  }
+
+  const reportError = useCallback(
+    (message) => onToast({ text: t(`errors.${message}`), isError: true }),
+    [onToast, t]
+  );
+
+  async function saveNamed(name) {
+    try {
+      await save(name);
+      onToast({ text: name ? t('editor.savedAs', { name }) : t('editor.saved') });
+    } catch (error) {
+      onToast({ text: t(`errors.${error.message}`), isError: true });
+    }
+  }
+
+  function applyFix(result) {
+    if (!result.fix?.edits?.length) return;
+    setPicked(null);
+    editor.current?.applyEdits(result.fix.edits);
+    onToast({ text: t('diagnosis.fixApplied') });
+  }
+
+  function openLesson(diagnosis) {
+    if (diagnosis?.topic) location.hash = `#/lessons/${diagnosis.topic}`;
+  }
+
+  function pickFromEditor(index) {
+    const item = items[index];
+    if (item) setPicked(item.id);
+  }
 
   return (
-    <main
-      className={`workbench showing-${shown}`}
-      style={{ '--split': `${split}%`, '--code-size': `${size}px` }}>
-      <section className="card board" aria-label={t('javaCode')}>
-        <Toolbar
-          isSaved={isSaved}
-          isEmpty={isEmpty}
-          onNew={() => replaceCode(draft.startNew)}
-          onSave={() => setNaming(true)}
-          examples={
-            <ExamplesMenu
-              align={isPhone ? 'left' : 'right'}
-              onOpen={(example) => replaceCode(() => draft.open(example))}
-              onError={setError}
-            />
-          }
-          runButton={!isPhone && runButton}
-        />
-        <CodeEditor
-          ref={editor}
-          value={code}
-          onChange={draft.edit}
-          label={t('javaCode')}
-          hint={t('editor.hint')}
-          marks={marks}
-          size={size}
-          onPick={(index) => {
-            setPicked(marked[index].id);
-            show('problems');
-          }}
-          onRun={runCode}
-          onSave={() => !isEmpty && !isSaved && setNaming(true)}
-          onCursor={setCursor}
-        />
-      </section>
-      <Divider value={split} onChange={setSplit} label={t('editor.resize')} />
-      <ViewTabs shown={shown} onShow={show} hasCodeTab={isPhone} problemCount={marked.length} />
-      <section className="card side" aria-label={t('editor.side')}>
-        {message && <ErrorNotice code={message} />}
-        {view === 'output' ? (
-          <Console
-            run={run}
-            onType={type}
-            onGoToLine={goToLine}
-            problems={marked.length}
-            onShowProblems={() => show('problems')}
+    <main className="workbench">
+      <div className="editor-column">
+        <section className="card board" aria-label={t('csharpCode')}>
+          <Toolbar
+            isSaved={isSaved}
+            isEmpty={isEmpty}
+            checking={analysis.checking && !isEmpty}
+            onAnalyze={analyzeNow}
+            onSave={() => !isEmpty && !isSaved && setNaming(true)}
+            examples={
+              <ExamplesMenu
+                align="right"
+                onOpen={(example) => replaceCode(() => open(example))}
+                onError={reportError}
+              />
+            }
           />
-        ) : (
-          <ProblemList
-            items={items}
-            current={current}
-            blocked={run.status === 'mistakes'}
-            onPick={setPicked}
-            onRun={runCode}
+          <CodeEditor
+            ref={editor}
+            value={code}
+            onChange={edit}
+            label={t('csharpCode')}
+            hint={t('editor.hint')}
+            marks={marks}
+            onPick={pickFromEditor}
+            onRun={analyzeNow}
+            onSave={() => !isEmpty && !isSaved && setNaming(true)}
+            onCursor={setCursor}
           />
-        )}
-      </section>
-      <StatusBar
-        isChecking={analysis.code !== code}
-        problemCount={marked.length}
-        onShowProblems={() => show('problems')}
-        cursor={cursor}
-        onSuggest={shown === 'code' || !isPhone ? () => editor.current.suggest() : null}
-        size={size}
-        onSize={setSize}
+        </section>
+        <StatusBar
+          cursor={cursor}
+          checking={analysis.checking && !isEmpty}
+          connection={backendStatus}
+        />
+      </div>
+      <DiagnosisPanel
+        state={state}
+        items={items}
+        current={current}
+        error={analysis.error}
+        checking={analysis.checking && !isEmpty}
+        onSelect={pick}
+        onApplyFix={applyFix}
+        onOpenLesson={openLesson}
+        onEvidence={draft.addEvidence}
+        onRetry={retry}
       />
-      {isPhone && <div className="run-bar">{runButton}</div>}
       {isNaming && (
         <NameDialog
           title={t('naming.save')}
           name={draft.savedName}
-          onSubmit={save}
+          onSubmit={saveNamed}
           onClose={() => setNaming(false)}
         />
       )}

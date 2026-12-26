@@ -1,0 +1,160 @@
+{
+  "facts": {
+    "place": {
+      "question_en": "Where is the value used in your code?",
+      "question_km": "តើតម្លៃនោះត្រូវបានប្រើនៅឯណាក្នុងកូដរបស់អ្នក?",
+      "example_en": "For example: in a condition, as in  if (age = 20)",
+      "example_km": "ឧទាហរណ៍៖ ក្នុងលក្ខខណ្ឌ ដូចជា  if (age = 20)",
+      "options": [
+        {
+          "value": "variable_value",
+          "label_en": "In a variable value, like int age = ...",
+          "label_km": "ក្នុងតម្លៃអថេរ ដូចជា int age = ..."
+        },
+        {
+          "value": "condition",
+          "label_en": "In a condition, like if (...) or while (...)",
+          "label_km": "ក្នុងលក្ខខណ្ឌ ដូចជា if (...) ឬ while (...)"
+        },
+        {
+          "value": "return_value",
+          "label_en": "In a return value, like return ...",
+          "label_km": "ក្នុងតម្លៃ return ដូចជា return ..."
+        },
+        {
+          "value": "method_argument",
+          "label_en": "As a method argument, like WriteLine(...)",
+          "label_km": "ជាអាគុយម៉ង់ method ដូចជា WriteLine(...)"
+        },
+        {
+          "value": "other",
+          "label_en": "Somewhere else",
+          "label_km": "នៅកន្លែងផ្សេង"
+        }
+      ]
+    },
+    "is_assignment": {
+      "question_en": "Is the value itself an assignment, like age = 20?",
+      "question_km": "តើតម្លៃនោះជាការដាក់តម្លៃ (assignment) ដូចជា age = 20 មែនទេ?",
+      "example_en": "For example: if (age = 20)",
+      "example_km": "ឧទាហរណ៍៖ if (age = 20)",
+      "options": [
+        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
+        { "value": false, "label_en": "No", "label_km": "ទេ" }
+      ]
+    },
+    "wrong_capitals": {
+      "question_en": "Does the name differ only by capital letters from a real name?",
+      "question_km": "តើឈ្មោះនេះខុសគ្នាតែអក្សរធំ-តូចពីឈ្មោះពិតមែនទេ?",
+      "example_en": "For example: console instead of Console",
+      "example_km": "ឧទាហរណ៍៖ console ជំនួស Console",
+      "options": [
+        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
+        { "value": false, "label_en": "No", "label_km": "ទេ" }
+      ]
+    },
+    "found_type": {
+      "question_en": "What type is the value you wrote?",
+      "question_km": "តើតម្លៃដែលអ្នកសរសេរមានប្រភេទអ្វី?",
+      "example_en": "For example: string, int, double",
+      "example_km": "ឧទាហរណ៍៖ string, int, double"
+    },
+    "required_type": {
+      "question_en": "What type does the code need there?",
+      "question_km": "តើកូដត្រូវការប្រភេទអ្វីនៅទីនោះ?",
+      "example_en": "For example: int, string, double",
+      "example_km": "ឧទាហរណ៍៖ int, string, double"
+    },
+    "expected_token": {
+      "question_en": "What symbol does the error say is expected?",
+      "question_km": "តើកំហុសប្រាប់ថាត្រូវការសញ្ញាអ្វី?",
+      "example_en": "For example: ; or ) or }",
+      "example_km": "ឧទាហរណ៍៖ ; ឬ ) ឬ }"
+    },
+    "name": {
+      "question_en": "Which name is the error about?",
+      "question_km": "តើឈ្មោះណាដែលកំហុសនេះនិយាយដល់?",
+      "example_en": "For example: console, age",
+      "example_km": "ឧទាហរណ៍៖ console, age"
+    },
+    "owner_type": {
+      "question_en": "What type is before the dot?",
+      "question_km": "តើអ្វីជាប្រភេទនៅមុនចុច (.)?",
+      "example_en": "For example: Console or string",
+      "example_km": "ឧទាហរណ៍៖ Console ឬ string"
+    },
+    "written": {
+      "question_en": "What value did you write?",
+      "question_km": "តើអ្នកបានសរសេរតម្លៃអ្វី?",
+      "example_en": "For example: 'Hello'",
+      "example_km": "ឧទាហរណ៍៖ 'Hello'"
+    },
+    "unclosed_brace": {
+      "question_en": "Does your code have more { than }?",
+      "question_km": "តើកូដរបស់អ្នកមាន { ច្រើនជាង } មែនទេ?",
+      "example_en": "For example: if (true) { ...",
+      "example_km": "ឧទាហរណ៍៖ if (true) { ...",
+      "options": [
+        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
+        { "value": false, "label_en": "No", "label_km": "ទេ" }
+      ]
+    },
+    "unclosed_parenthesis": {
+      "question_en": "Does your code have more ( than )?",
+      "question_km": "តើកូដរបស់អ្នកមាន ( ច្រើនជាង ) មែនទេ?",
+      "example_en": "For example: Console.WriteLine(\"Hi\";",
+      "example_km": "ឧទាហរណ៍៖ Console.WriteLine(\"Hi\";",
+      "options": [
+        { "value": true, "label_en": "Yes", "label_km": "បាទ/ចាស" },
+        { "value": false, "label_en": "No", "label_km": "ទេ" }
+      ]
+    }
+  },
+  "symptoms": [
+    {
+      "id": "missing_semicolon",
+      "entry": "CS_001",
+      "evidence": { "issue": "STATEMENT_NOT_ENDED" }
+    },
+    {
+      "id": "missing_closing_brace",
+      "entry": "CS_002",
+      "evidence": { "issue": "MISSING_CLOSE_BRACE" }
+    },
+    {
+      "id": "missing_closing_parenthesis",
+      "entry": "CS_003",
+      "evidence": { "issue": "MISSING_CLOSE_PARENTHESIS" }
+    },
+    {
+      "id": "single_quotes_for_text",
+      "entry": "CS_004",
+      "evidence": { "issue": "SINGLE_QUOTES_FOR_TEXT" }
+    },
+    {
+      "id": "wrong_capitals",
+      "entry": "CS_005",
+      "evidence": { "issue": "UNKNOWN_NAME", "wrong_capitals": true }
+    },
+    {
+      "id": "undeclared_name",
+      "entry": "CS_006",
+      "evidence": { "issue": "UNKNOWN_NAME", "wrong_capitals": false }
+    },
+    {
+      "id": "text_in_number",
+      "entry": "CS_007",
+      "evidence": { "issue": "TYPE_MISMATCH", "found_type": "string", "required_type": "int" }
+    },
+    {
+      "id": "assignment_in_condition",
+      "entry": "CS_008",
+      "evidence": { "issue": "ASSIGNMENT_IN_CONDITION" }
+    },
+    {
+      "id": "decimal_in_whole_number",
+      "entry": "CS_009",
+      "evidence": { "issue": "LOSSY_CONVERSION", "found_type": "double", "required_type": "int" }
+    }
+  ]
+}

@@ -22,9 +22,20 @@ def test_analyzing_does_not_fill_the_history(client):
     assert client.get("/api/history").get_json() == before
 
 
-def test_missing_java_is_reported(client, monkeypatch):
+def test_health(client):
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok", "engine": "Roslyn", "framework": ".NET / C#"}
+
+
+def test_user_code_is_never_run(client):
+    """There is no endpoint that executes code; the analyzer only reports diagnostics."""
+    assert client.post("/api/runs", json={"code": 'Console.WriteLine("hi");'}).status_code == 404
+
+
+def test_missing_dotnet_is_reported(client, monkeypatch):
     def broken(*_args):
-        raise extractor.ExtractorError("no java")
+        raise extractor.ExtractorError("no dotnet")
     monkeypatch.setattr(extractor, "extract", broken)
     assert client.post("/api/analyze", json={"code": "class A { }"}).status_code == 503
 
@@ -32,22 +43,25 @@ def test_missing_java_is_reported(client, monkeypatch):
 def test_knowledge_base_is_listed(client):
     body = client.get("/api/rules").get_json()
     assert len(body["categories"]) == 6
-    assert [lesson["number"] for lesson in body["lessons"]] == [1, 2, 3, 4, 5, 6, 7]
+    assert [lesson["number"] for lesson in body["lessons"]] == [1]
     assert body["topics"][0]["id"] == "program"
     assert {topic["lesson"] for topic in body["topics"]} == {lesson["id"] for lesson in body["lessons"]}
-    assert {"ISSUE_01", "JAVA_001.1"} <= {r["rule_id"] for r in body["rules"]}
-    assert "JAVA_001" in {e["id"] for e in body["entries"]}
+    assert {"ISSUE_01", "CS_001.1"} <= {r["rule_id"] for r in body["rules"]}
+    assert "CS_001" in {e["id"] for e in body["entries"]}
     assert client.get("/api/examples").get_json()["examples"]
 
 
 def test_history_can_be_listed_reopened_and_deleted(client):
-    code = "class A { int x = y; int z = y; }"
+    code = 'Console.WriteLine(name);\nint age = "20";\n'
     saved = client.post("/api/history", json={"code": code}).get_json()
     url = f"/api/history/{saved['id']}"
 
     newest = client.get("/api/history").get_json()["history"][0]
     assert (newest["id"], newest["problem_count"]) == (saved["id"], 2)
-    assert newest["diagnoses"] == [{"name": "Undeclared variable", "name_km": "អថេរមិនទាន់ប្រកាស"}]
+    assert newest["diagnoses"] == [
+        {"name": "Name not declared", "name_km": "ឈ្មោះមិនទាន់បានប្រកាស"},
+        {"name": "Text stored in a whole number", "name_km": "អត្ថបទដាក់ក្នុងលេខគត់"},
+    ]
     reopened = client.get(url).get_json()
     assert (reopened["code"], reopened["results"]) == (code, saved["results"])
 
@@ -63,9 +77,10 @@ def test_history_survives_a_restart(tmp_path):
 
 def test_old_history_gets_english(client):
     database = client.application.config["DATABASE"]
-    results = client.post("/api/analyze", json={"code": "class A { int x = y; }"}).get_json()["results"]
+    code = "Console.WriteLine(name);"
+    results = client.post("/api/analyze", json={"code": code}).get_json()["results"]
     english = {field: results[0]["diagnosis"].pop(field) for field in ("cause_en", "fix_en")}
-    saved = history.save(database, "class A { int x = y; }", results)
+    saved = history.save(database, code, results)
     diagnosis = client.get(f"/api/history/{saved}").get_json()["results"][0]["diagnosis"]
     assert {field: diagnosis[field] for field in english} == english
 

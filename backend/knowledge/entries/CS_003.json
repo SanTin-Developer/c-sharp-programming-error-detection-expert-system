@@ -1,0 +1,36 @@
+{
+  "id": "CS_003",
+  "category": "syntax",
+  "lesson": "basics",
+  "topic": "statements",
+  "name": "Missing closing parenthesis",
+  "name_km": "ខ្វះសញ្ញា ) បិទ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "Console.WriteLine(\"Hello\";",
+  "broken_code": "Console.WriteLine(\"Hello\";\n",
+  "corrected_code": "Console.WriteLine(\"Hello\");\n",
+  "compiler_output": ") expected",
+  "rules": [
+    {
+      "rule_id": "CS_003.1",
+      "priority": 90,
+      "conditions": { "issue": "MISSING_CLOSE_PARENTHESIS" },
+      "adds": { "diagnosis": "CS_003" }
+    },
+    {
+      "rule_id": "CS_003.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_003" },
+      "adds": { "category": "syntax", "advice": "CLOSE_PARENTHESIS" }
+    }
+  ],
+  "cause_km": "ការហៅ method នៅបន្ទាត់ទី {line} បើកសញ្ញា ( ប៉ុន្តែមិនបិទវាទេ។ រាល់ ( ត្រូវមាន ) ព័ទ្ធជុំវិញតម្លៃដែលអ្នកឲ្យទៅ method។",
+  "cause_en": "The method call on line {line} opens a ( but never closes it. Each ( needs a ) around the values you give to the method.",
+  "fix_km": "បន្ថែម ) ក្រោយតម្លៃ៖ Console.WriteLine(\"Hello\");",
+  "fix_en": "Add ) after the values: Console.WriteLine(\"Hello\");",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS1026",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1026"
+  }
+}

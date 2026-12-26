@@ -1,7 +1,7 @@
 """Code in, explained diagnoses out: extract facts, infer once per problem, then explain."""
 import logging
 
-from . import engine, extractor, knowledge
+from . import engine, evidence, extractor, knowledge
 
 log = logging.getLogger(__name__)
 
@@ -13,27 +13,46 @@ class Facts(dict):
         return "…"
 
 
-def analyze(code, database, allow_draft, output=None):
-    """With an `output` folder, code without errors is also compiled into it."""
+def analyze(code, database, allow_draft, extra_evidence=None, guide=None):
+    """Return one result per problem the analyzer reported, with its diagnosis and fix.
+
+    `extra_evidence` holds facts the student confirmed in the app. They are used with the facts
+    from the analyzer. When no rule diagnoses a problem, `request` holds questions and examples
+    that ask the student for more evidence.
+    """
     rules = knowledge.rules(database)
     entries = knowledge.entries(database)
     categories = knowledge.categories(database)
     lessons = knowledge.lessons(database)
+    guide = guide or knowledge.evidence_guide()
+    extra = extra_evidence or {}
     results = []
-    for problem in extractor.extract(code, output):
-        outcome = engine.infer(problem["facts"], rules, allow_draft)
+    for problem in extractor.extract(code):
+        facts = {**problem["facts"], **extra}
+        # When the student names the symptom (issue) themselves, trust it instead of the
+        # compiler's error code so the two cannot disagree.
+        active_rules = rules
+        if "issue" in extra:
+            active_rules = [rule for rule in rules if "issue" not in rule["adds"]]
+        outcome = engine.infer(facts, active_rules, allow_draft)
         if outcome["status"] in {"conflict", "step_limit"}:
-            log.warning("Knowledge base problem (%s) for facts %s", outcome["status"], problem["facts"])
+            log.warning("Knowledge base problem (%s) for facts %s", outcome["status"], facts)
         if outcome["memory"].get("hidden"):  # A rule decided that another problem already says it.
             continue
-        # An observation describes code that javac accepts. Without a diagnosis it is normal code.
+        # An observation describes code the compiler accepts. Without a diagnosis it is normal code.
         if problem["kind"] == "observation" and outcome["status"] != "diagnosed":
             continue
-        result = {**problem, "status": outcome["status"], "trace": outcome["trace"], "diagnosis": None}
+        diagnosis = None
+        request = None
         if outcome["status"] == "diagnosed":
             memory = outcome["memory"]
-            result["diagnosis"] = explain(entries[memory["diagnosis"]], categories, lessons,
-                                          Facts(memory, line=problem["line"]))
+            diagnosis = explain(entries[memory["diagnosis"]], categories, lessons,
+                                Facts(memory, line=problem["line"]))
+        elif problem["kind"] == "error":
+            request = evidence.request_for(outcome["memory"], active_rules, allow_draft, entries, guide)
+        result = {**problem, "facts": facts, "status": outcome["status"], "trace": outcome["trace"],
+                  "diagnosis": diagnosis, "fix": problem.get("fix") if diagnosis else None,
+                  "request": request}
         results.append(result)
     return results
 

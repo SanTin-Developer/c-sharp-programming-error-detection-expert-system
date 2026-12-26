@@ -1,0 +1,36 @@
+{
+  "id": "CS_002",
+  "category": "syntax",
+  "lesson": "basics",
+  "topic": "statements",
+  "name": "Missing closing brace",
+  "name_km": "ខ្វះសញ្ញា } បិទ",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "if (age > 18) {",
+  "broken_code": "int age = 20;\nif (age > 18) {\n    Console.WriteLine(\"Adult\");\n",
+  "corrected_code": "int age = 20;\nif (age > 18) {\n    Console.WriteLine(\"Adult\");\n}\n",
+  "compiler_output": "} expected",
+  "rules": [
+    {
+      "rule_id": "CS_002.1",
+      "priority": 90,
+      "conditions": { "issue": "MISSING_CLOSE_BRACE" },
+      "adds": { "diagnosis": "CS_002" }
+    },
+    {
+      "rule_id": "CS_002.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_002" },
+      "adds": { "category": "syntax", "advice": "CLOSE_BRACE" }
+    }
+  ],
+  "cause_km": "ប្លុកដែលចាប់ផ្ដើមដោយ {{ មិនត្រូវបានបិទដោយ }} ទេ។ រាល់ {{ ត្រូវមាន }} ដើម្បីបញ្ជាក់ថាប្លុកនោះចប់នៅឯណា។ C# បានដល់ចុងកូដនៅបន្ទាត់ទី {line} ខណៈដែលវានៅក្នុងប្លុកនោះ។",
+  "cause_en": "The block that starts with {{ is never closed with }}. Every {{ needs a matching }} to show where the block ends. C# reached the end of the code on line {line} while still inside a block.",
+  "fix_km": "បន្ថែមសញ្ញា }} នៅកន្លែងដែលប្លុកនោះគួរបញ្ចប់។",
+  "fix_en": "Add a }} where the block should end.",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS1513",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs1513"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "CS_009",
+  "category": "data_type",
+  "lesson": "basics",
+  "topic": "variables",
+  "name": "Decimal number in a whole-number variable",
+  "name_km": "លេខទសភាគក្នុងអថេរលេខគត់",
+  "status": "draft",
+  "reviewer": null,
+  "sample": "int price = 9.99;",
+  "broken_code": "int price = 9.99;\nConsole.WriteLine(price);\n",
+  "corrected_code": "double price = 9.99;\nConsole.WriteLine(price);\n",
+  "compiler_output": "Cannot implicitly convert type 'double' to 'int'. An explicit conversion exists (are you missing a cast?)",
+  "rules": [
+    {
+      "rule_id": "CS_009.1",
+      "priority": 90,
+      "conditions": { "issue": "LOSSY_CONVERSION", "found_type": "double", "required_type": "int" },
+      "adds": { "diagnosis": "CS_009" }
+    },
+    {
+      "rule_id": "CS_009.2",
+      "priority": 80,
+      "conditions": { "diagnosis": "CS_009" },
+      "adds": { "category": "data_type", "advice": "WIDEN_TYPE_OR_CAST" }
+    }
+  ],
+  "cause_km": "អថេរ {name} មានប្រភេទ int ដែលរក្សាបានតែលេខគត់ ប៉ុន្តែ 9.99 មានផ្នែកទសភាគ។ C# មិនបោះផ្នែកនោះចោលដោយខ្លួនឯងទេ ព្រោះតម្លៃមួយផ្នែកនឹងបាត់បង់។",
+  "cause_en": "The variable {name} has type int, which can hold only whole numbers, but 9.99 has a decimal part. C# will not drop that part on its own, because some of the value would be lost.",
+  "fix_km": "ប្រើប្រភេទដែលរក្សាទសភាគ ដូចជា double {name} = 9.99; ឬបញ្ជាក់ថាអ្នកចង់បោះផ្នែកទសភាគចោល៖ int {name} = (int) 9.99;",
+  "fix_en": "Use a type that keeps decimals, such as double {name} = 9.99; or say that dropping the fraction is intended: int {name} = (int) 9.99;",
+  "source": {
+    "title": "Microsoft Learn: Compiler error CS0266",
+    "url": "https://learn.microsoft.com/dotnet/csharp/misc/cs0266"
+  }
+}
