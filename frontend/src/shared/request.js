@@ -1,7 +1,11 @@
 const UNREACHABLE = 'unreachable';
 // In production (Vercel) VITE_API_URL points to the Render backend, e.g. https://my-api.onrender.com.
 // In local development it is empty, so /api goes through the Vite proxy.
-const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+// A trailing /api is removed too, because the paths below already start with /api/.
+const API_BASE = (import.meta.env.VITE_API_URL ?? '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
 
 /** Fails with a code; its text is under "errors" in shared/i18n. */
 export async function request(path, options) {
